@@ -10,7 +10,8 @@ const WAVE_NAMES = {
 
 const GRADE_CLASS = {
   "PRIME": "b-green", "KEEP-DCA": "b-green", "MOMENTUM": "b-blue",
-  "QUALITY": "b-blue", "RICH": "b-amber", "AVOID": "b-red", "IMPAIRED": "b-red",
+  "QUALITY": "b-blue", "RICH": "b-amber", "STALE": "b-amber",
+  "AVOID": "b-red", "IMPAIRED": "b-red",
 };
 
 const STRAT_LABEL = {
@@ -40,9 +41,10 @@ const GLOSSARY_CONV = [
   ["PEAK?", "A cyclical whose low PEG is fake-cheap on peak-cycle earnings while the chart is extended (the memory/storage trap). Cuts cycle CONV ×0.85."],
   ["MARG?", "An early-cycle name whose net margin is compressing — the cycle tag and the margin data disagree (thesis unwinding or a stale tag). Annotation only; treat its VAL with caution."],
   ["IMP", "Impaired thesis — a curated flag for names where a structural competitive or regulatory event likely makes the forward-growth inputs stale. The grade is forced to IMPAIRED and CONV is haircutted."],
+  ["STALE", "Obsolete ticker — a renamed/acquired/merged row that is no longer directly buyable. It is pushed down and commented, but it is not counted as an impaired business thesis."],
   ["Held only", "Filter toggle: show just the names with a live position (Book % > 0), hiding watch-only candidates."],
   ["Wave (W1–W7)", "The AI-allocation basket: W1 Silicon, W2 Power, W3 DC-Infra, W4 Cloud, W5 Software, W6 Spec, W7 Diversify. ET = surfaced via ETF look-through."],
-  ["Grade", "The strategy-aware verdict: PRIME / KEEP-DCA (buy), MOMENTUM / QUALITY (hold-ish), RICH (wait for a better price), AVOID / IMPAIRED (pass). N/A = no fundamentals page exists for the name (e.g. a physical-commodity trust), so it cannot be scored — not a negative verdict."],
+  ["Grade", "The strategy-aware verdict: PRIME / KEEP-DCA (buy), MOMENTUM / QUALITY (hold-ish), RICH (wait for a better price), AVOID / IMPAIRED / STALE (pass). N/A = no fundamentals page exists for the name (e.g. a physical-commodity trust), so it cannot be scored — not a negative verdict."],
 ];
 
 const GLOSSARY_FIN = [
@@ -246,11 +248,13 @@ function buildStats() {
   const top = state.data.reduce((a, r) => r.conv > a.conv ? r : a, { conv: -1 });
   const book = held.reduce((s, r) => s + r.book_pct, 0);
   const impaired = state.data.filter(r => r.impaired);
+  const stale = state.data.filter(r => r.stale);
   const stats = [
     ["Held names", held.length],
     ["Avg conviction", avg.toFixed(2)],
     ["Top", top.ticker ? `${top.ticker} ${top.conv.toFixed(2)}` : "—"],
     ["Impaired", impaired.length],
+    ["Stale", stale.length],
     ["Book covered", book.toFixed(0) + "%"],
     ["Total names", state.data.length],
   ];
@@ -345,6 +349,7 @@ function row(r) {
   const flags = [
     r.peak ? `<span class="badge b-amber">PEAK</span>` : "",
     r.marg ? `<span class="badge b-amber">MARG</span>` : "",
+    r.stale ? `<span class="badge b-amber" title="${r.stale_note || "Stale ticker"}">STALE</span>` : "",
     r.impaired ? `<span class="badge b-red" title="${r.impairment_note || "Impaired thesis"}">IMP</span>` : "",
   ].filter(Boolean).join(" ");
   const convCell = noData

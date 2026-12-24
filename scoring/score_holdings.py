@@ -1310,11 +1310,30 @@ _CONV_FOOTNOTE = (
 # =========================================================================
 # These are NOT ordinary valuation/cycle worries. They mark names where a new
 # structural competitive/regulatory event makes the numeric forward-growth row
-# likely stale, or where a stale corporate-action ticker is no longer directly
-# buyable, so the deterministic scorer would otherwise keep over-ranking a
+# likely stale, so the deterministic scorer would otherwise keep over-ranking a
 # broken or paused thesis. Keep this list short and evidence-backed; normal
 # competition belongs in the usual F/V/C layers, not here.
 _THESIS_IMPAIRMENTS = {
+    # Fannie/Freddie now allow VantageScore 4.0, breaking the assumption that
+    # FICO mortgage-score pricing/share is mechanically protected. The CSV row
+    # still carries FY2026-style growth, so forward revenue/EPS need a manual
+    # reset before this can be treated as a clean DCA compounder again.
+    "FICO": {
+        "date": "2026-12-24",
+        "note": "VantageScore/FHFA mortgage-score competition makes forward growth stale",
+        "comment": (
+            "Fannie/Freddie now allow VantageScore 4.0, so FICO's mortgage-score "
+            "share/pricing moat is no longer a clean assumption. Before buying, "
+            "refresh FY2027 revenue/EPS growth and confirm the score segment is "
+            "not losing share or price."
+        ),
+    },
+}
+
+# Stale corporate-action rows are distinct from impaired businesses. They are
+# pushed down because they are not directly buyable, but they render as STALE
+# instead of IMPAIRED so the thesis-break bucket stays clean.
+_STALE_TICKERS = {
     "ALXN": {
         "date": "2026-12-24",
         "note": "stale acquired ticker; use AZN/AZN.L instead",
@@ -1348,20 +1367,6 @@ _THESIS_IMPAIRMENTS = {
         "comment": (
             "Stale renamed ticker: Facebook changed to Meta Platforms / META. Do "
             "not buy from this duplicate row; use the current META line."
-        ),
-    },
-    # Fannie/Freddie now allow VantageScore 4.0, breaking the assumption that
-    # FICO mortgage-score pricing/share is mechanically protected. The CSV row
-    # still carries FY2026-style growth, so forward revenue/EPS need a manual
-    # reset before this can be treated as a clean DCA compounder again.
-    "FICO": {
-        "date": "2026-12-24",
-        "note": "VantageScore/FHFA mortgage-score competition makes forward growth stale",
-        "comment": (
-            "Fannie/Freddie now allow VantageScore 4.0, so FICO's mortgage-score "
-            "share/pricing moat is no longer a clean assumption. Before buying, "
-            "refresh FY2027 revenue/EPS growth and confirm the score segment is "
-            "not losing share or price."
         ),
     },
     "HFC": {
@@ -1420,6 +1425,14 @@ _THESIS_COMMENTS = {
             "growth instead of pressuring Creative Cloud pricing."
         ),
     },
+    "ALNY": {
+        "date": "2026-12-24",
+        "comment": (
+            "ATTR / RNAi pipeline strength is intact, but payer access and Medicare "
+            "pricing exposure can make forward margins stale. Only add if Amvuttra "
+            "growth and next-wave pipeline guidance absorb reimbursement pressure."
+        ),
+    },
     "ALAB": {
         "date": "2026-12-24",
         "comment": (
@@ -1461,12 +1474,36 @@ _THESIS_COMMENTS = {
             "restriction risk."
         ),
     },
+    "ASML.AS": {
+        "date": "2026-12-24",
+        "comment": (
+            "Still a core semi-cycle asset, but export controls and order timing are "
+            "the buy-check. Only add if backlog and EUV/High-NA demand offset China "
+            "restriction risk."
+        ),
+    },
+    "CDNS": {
+        "date": "2026-12-24",
+        "comment": (
+            "EDA export-control risk can stale the forward row. Only add if China "
+            "license exposure stays contained and AI/verification demand offsets "
+            "any restricted-customer drag."
+        ),
+    },
     "COHR": {
         "date": "2026-12-24",
         "comment": (
             "AI datacom optics support the score, but leverage, customer/program "
             "concentration, and optical-cycle timing are the check. Only add if "
             "datacom backlog converts without margin or balance-sheet stress."
+        ),
+    },
+    "DXCM": {
+        "date": "2026-12-24",
+        "comment": (
+            "CGM competition/pricing is the structural check. Only add if Stelo/G7 "
+            "adoption, payer access, and international pricing prove Abbott/Libre "
+            "pressure is not impairing durable growth."
         ),
     },
     "CRDO": {
@@ -1509,6 +1546,14 @@ _THESIS_COMMENTS = {
             "near-peak memory-cycle score."
         ),
     },
+    "MRVL": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI custom-silicon growth is powerful but concentrated. Only add if "
+            "hyperscaler ramps broaden and FY27/FY28 guidance is not dependent on "
+            "one or two large programs."
+        ),
+    },
     "NU": {
         "date": "2026-12-24",
         "comment": (
@@ -1523,6 +1568,22 @@ _THESIS_COMMENTS = {
             "AI cloud backlog supports the score, but capex/debt execution is the "
             "buy-check. Only add if OCI revenue conversion and free cash flow prove "
             "the buildout is profitable, not just backlog-heavy."
+        ),
+    },
+    "AMAT": {
+        "date": "2026-12-24",
+        "comment": (
+            "China/export-control exposure can make semi-equipment forward numbers "
+            "stale quickly. Only add if non-China leading-edge demand and services "
+            "growth offset shipment restrictions."
+        ),
+    },
+    "AMZN": {
+        "date": "2026-12-24",
+        "comment": (
+            "AWS acceleration supports the score, but AI capex intensity is the "
+            "structural check. Only add if cloud growth and retail cash flow keep "
+            "outrunning depreciation, power, and infrastructure spend."
         ),
     },
     "HUBS": {
@@ -1541,6 +1602,22 @@ _THESIS_COMMENTS = {
             "and revenue reaccelerates by Q1 as management expects."
         ),
     },
+    "AVGO": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI custom-silicon and VMware execution support the score, but customer "
+            "concentration/regulatory integration risk is the check. Only add if "
+            "AI orders broaden and VMware cash flow stays durable."
+        ),
+    },
+    "BESI.AS": {
+        "date": "2026-12-24",
+        "comment": (
+            "Hybrid-bonding upside is real, but order timing can make the cycle row "
+            "stale. Only add if advanced-packaging orders broaden beyond early AI "
+            "capacity ramps."
+        ),
+    },
     "PEGA": {
         "date": "2026-12-24",
         "comment": (
@@ -1555,6 +1632,102 @@ _THESIS_COMMENTS = {
             "Momentum is strong but expectations are extreme. Only add if commercial "
             "AIP expansion and government renewals keep compounding without margin "
             "or contract-concentration deterioration."
+        ),
+    },
+    "CRM": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI-agent disruption is the check. Only add if Data Cloud / Agentforce "
+            "attach rates produce durable subscription growth rather than masking "
+            "seat pressure in the core CRM base."
+        ),
+    },
+    "GLBE": {
+        "date": "2026-12-24",
+        "comment": (
+            "Cross-border ecommerce rules can move the model. Only add if merchant "
+            "growth and take-rate guidance absorb tariff/de-minimis and regional "
+            "trade-rule changes."
+        ),
+    },
+    "GOOG": {
+        "date": "2026-12-24",
+        "comment": (
+            "Search antitrust remedies and AI answer substitution are the buy-check. "
+            "Only add if default-distribution economics and Search monetization "
+            "remain resilient after remedy updates."
+        ),
+    },
+    "GOOGL": {
+        "date": "2026-12-24",
+        "comment": (
+            "Search antitrust remedies and AI answer substitution are the buy-check. "
+            "Only add if default-distribution economics and Search monetization "
+            "remain resilient after remedy updates."
+        ),
+    },
+    "HALO": {
+        "date": "2026-12-24",
+        "comment": (
+            "Royalty/patent concentration is the check. Only add if Enhanze partner "
+            "royalties and new deals extend durability beyond the key oncology "
+            "subcutaneous franchises."
+        ),
+    },
+    "JAZZ": {
+        "date": "2026-12-24",
+        "comment": (
+            "Oxybate franchise durability is the check. Only add if Xywav/oncology "
+            "growth and pipeline guidance offset generic/sleep-market competition "
+            "before the forward row is trusted."
+        ),
+    },
+    "KLAC": {
+        "date": "2026-12-24",
+        "comment": (
+            "China/export-control exposure can make process-control forecasts stale. "
+            "Only add if leading-edge foundry/memory demand and services growth "
+            "offset restricted shipments."
+        ),
+    },
+    "LLY": {
+        "date": "2026-12-24",
+        "comment": (
+            "GLP-1 demand supports the score, but pricing, compounding, and supply "
+            "normalization are the structural checks. Only add if volume growth and "
+            "pipeline breadth offset reimbursement pressure."
+        ),
+    },
+    "LRCX": {
+        "date": "2026-12-24",
+        "comment": (
+            "Semi-equipment cycle is strong, but China restrictions and memory capex "
+            "timing can stale the forward row. Only add if non-China WFE and "
+            "service revenue keep growing."
+        ),
+    },
+    "META": {
+        "date": "2026-12-24",
+        "comment": (
+            "Ads remain strong, but EU/US platform regulation and AI capex are the "
+            "checks. Only add if Reels/AI ad monetization offsets regulatory limits "
+            "and infrastructure spending."
+        ),
+    },
+    "NBIX": {
+        "date": "2026-12-24",
+        "comment": (
+            "Ingrezza concentration is the structural check. Only add if Ingrezza "
+            "durability, payer access, and the crinecerfont pipeline keep forward "
+            "growth from becoming one-product stale."
+        ),
+    },
+    "NVDA": {
+        "date": "2026-12-24",
+        "comment": (
+            "Export controls and hyperscaler capex concentration can stale forward "
+            "AI revenue fast. Only add if China restrictions are absorbed and "
+            "Blackwell/Rubin demand broadens beyond a few cloud buyers."
         ),
     },
     "PODD": {
@@ -1572,6 +1745,46 @@ _THESIS_COMMENTS = {
             "Traffic/distribution risk matters at this score. Only add if logged-in "
             "users, Google/search referrals, and ad revenue guidance prove growth "
             "is not dependent on unstable external traffic."
+        ),
+    },
+    "SNPS": {
+        "date": "2026-12-24",
+        "comment": (
+            "EDA demand is durable, but export controls and China access are the "
+            "FICO-style check. Only add if restricted-customer exposure stays small "
+            "and AI/EDA demand offsets any licensing limits."
+        ),
+    },
+    "SOFI": {
+        "date": "2026-12-24",
+        "comment": (
+            "Bank-charter economics are central to the score. Only add if credit "
+            "quality, funding costs, and student/personal-loan regulation stay "
+            "controlled as originations grow."
+        ),
+    },
+    "TSM": {
+        "date": "2026-12-24",
+        "comment": (
+            "Geopolitical/export-control risk can make otherwise excellent forward "
+            "growth stale. Only add if advanced-node demand remains broad and China "
+            "shipment limits do not impair AI/HPC growth."
+        ),
+    },
+    "VRT": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI data-center power demand supports the score, but customer/capex "
+            "concentration is the check. Only add if backlog converts without "
+            "pricing or margin normalization."
+        ),
+    },
+    "YOU": {
+        "date": "2026-12-24",
+        "comment": (
+            "CLEAR's airport identity thesis depends on travel-program renewals and "
+            "TSA/government access. Only add if renewal terms and member growth "
+            "confirm the moat is not policy-dependent."
         ),
     },
     "RHM.DE": {
@@ -1599,9 +1812,17 @@ def impairment_note(ticker):
     return rec.get("note") if isinstance(rec, dict) else rec
 
 
+def stale_note(ticker):
+    """Return the stale ticker note for ticker, or None."""
+    rec = _STALE_TICKERS.get(ticker)
+    return rec.get("note") if isinstance(rec, dict) else rec
+
+
 def comment_entry(ticker):
     """Return a dated dashboard comment for ticker, or None."""
-    rec = _THESIS_IMPAIRMENTS.get(ticker) or _THESIS_COMMENTS.get(ticker)
+    rec = (_THESIS_IMPAIRMENTS.get(ticker)
+           or _STALE_TICKERS.get(ticker)
+           or _THESIS_COMMENTS.get(ticker))
     if not isinstance(rec, dict) or not rec.get("comment"):
         return None
     return {"date": rec.get("date", ""), "text": rec["comment"]}
@@ -1612,9 +1833,19 @@ def thesis_impaired(ticker):
     return impairment_note(ticker) is not None
 
 
+def stale_ticker(ticker):
+    """True when a ticker is an obsolete corporate-action row."""
+    return stale_note(ticker) is not None
+
+
 def impairment_adjust(conv, ticker):
     """Apply the curated impairment haircut to a conviction score."""
     return conv * _CONV_IMPAIRMENT_HAIRCUT if thesis_impaired(ticker) else conv
+
+
+def stale_adjust(conv, ticker):
+    """Push stale/non-buyable ticker rows down without calling them impaired."""
+    return conv * _CONV_IMPAIRMENT_HAIRCUT if stale_ticker(ticker) else conv
 
 
 def dca_conviction(quality10, layers, binding_val, richness, coverage):
@@ -1751,6 +1982,8 @@ def dca_grade(quality10, richness, f):
 def strategy_grade(r, f):
     """Route a row to the rubric that matches its job. Returns (grade, primary
     score 0..10) where primary is DCA-quality for dca, else the Growth score."""
+    if stale_ticker(r["ticker"]):
+        return "STALE", r["growth10"], None
     if r["strategy"] == "dca":
         q10, rich, _ = dca_quality(r["ticker"], f)
         if thesis_impaired(r["ticker"]):
@@ -2581,13 +2814,15 @@ def build_results(csv_path):
         peak = peak_trap(t, f, info)
         marg = margin_flag(t, f, info)
         impaired = thesis_impaired(t)
+        stale = stale_ticker(t)
         imp_note = impairment_note(t)
+        stale_tkr_note = stale_note(t)
         comment = comment_entry(t)
-        conv = impairment_adjust(
-            conviction(g10, eight, layers, layers[binding], peak, cov), t)
+        conv = stale_adjust(impairment_adjust(
+            conviction(g10, eight, layers, layers[binding], peak, cov), t), t)
         q10, rich, _ = dca_quality(t, f)
-        conv_dca = impairment_adjust(
-            dca_conviction(q10, layers, layers[binding], rich, cov), t)
+        conv_dca = stale_adjust(impairment_adjust(
+            dca_conviction(q10, layers, layers[binding], rich, cov), t), t)
         conv_unified = conv_dca if info.get("strategy") == "dca" else conv
         grade, _prim, _rich = strategy_grade(
             {**info, "quad": quadrant(eight, g10), "growth10": g10}, f)
@@ -2597,8 +2832,9 @@ def build_results(csv_path):
                         "conviction": conv, "conviction_dca": conv_dca,
                         "conviction_unified": conv_unified, "grade": grade,
                         "layers": layers, "binding": binding, "peak": peak,
-                        "marg": marg, "impaired": impaired,
-                        "impairment_note": imp_note, "comment": comment})
+                        "marg": marg, "impaired": impaired, "stale": stale,
+                        "impairment_note": imp_note,
+                        "stale_note": stale_tkr_note, "comment": comment})
     results.sort(key=lambda r: -r["conviction_unified"])
     return results
 
@@ -2628,7 +2864,9 @@ def export_json(csv_path, out_path):
             "peak": bool(r["peak"]),
             "marg": bool(r["marg"]),
             "impaired": bool(r["impaired"]),
+            "stale": bool(r.get("stale")),
             "impairment_note": r.get("impairment_note") or "",
+            "stale_note": r.get("stale_note") or "",
             "comment_date": (r.get("comment") or {}).get("date", ""),
             "comment": (r.get("comment") or {}).get("text", ""),
             "has_data": bool(r["has_data"]),
