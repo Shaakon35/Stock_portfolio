@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24 10:06 UTC",
+  "generated_utc": "2026-12-24 10:07 UTC",
   "csv": "fundamentals_2026-12-21.csv",
   "count": 2452,
   "held_count": 48,
@@ -44,6 +44,27 @@
       "impairment_note": "",
       "comment_date": "",
       "comment": "",
+      "has_data": true
+    },
+    {
+      "ticker": "PODD",
+      "wave": "W7",
+      "held": true,
+      "book_pct": 2.0,
+      "strategy": "dca",
+      "conv": 8.54,
+      "grade": "KEEP-DCA",
+      "F": 7.4,
+      "V": 9.7,
+      "C": 5.9,
+      "binding": "C",
+      "coverage": 100,
+      "peak": false,
+      "marg": false,
+      "impaired": false,
+      "impairment_note": "",
+      "comment_date": "2026-12-24",
+      "comment": "Competitive environment has changed: new tubeless AID entrants challenge Omnipod's differentiation. Only add if 2027 guidance confirms Omnipod growth durability despite Tandem Mobi Tubeless / Beta Bionics Mint competition.",
       "has_data": true
     },
     {
@@ -17243,27 +17264,6 @@
       "impairment_note": "",
       "comment_date": "",
       "comment": "",
-      "has_data": true
-    },
-    {
-      "ticker": "PODD",
-      "wave": "W7",
-      "held": true,
-      "book_pct": 2.0,
-      "strategy": "dca",
-      "conv": 5.98,
-      "grade": "IMPAIRED",
-      "F": 7.4,
-      "V": 9.7,
-      "C": 5.9,
-      "binding": "C",
-      "coverage": 100,
-      "peak": false,
-      "marg": false,
-      "impaired": true,
-      "impairment_note": "new tubeless AID competitors challenge Omnipod share/growth durability",
-      "comment_date": "2026-12-24",
-      "comment": "Competitive environment has changed: new tubeless AID entrants challenge Omnipod's differentiation. Only add if 2027 guidance confirms Omnipod growth durability despite Tandem Mobi Tubeless / Beta Bionics Mint competition.",
       "has_data": true
     },
     {

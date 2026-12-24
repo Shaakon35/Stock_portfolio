@@ -1328,13 +1328,14 @@ _THESIS_IMPAIRMENTS = {
             "not losing share or price."
         ),
     },
+}
 
-    # New tubeless AID patch-pump entrants (Tandem Mobi Tubeless; Beta Bionics
-    # Mint) directly attack Omnipod's tubeless differentiation. Growth is still
-    # good, but 2027 guidance must prove share durability before adding.
+# Dashboard comments that should NOT force an impairment haircut. Use this for
+# "watch before adding" notes where the risk is real but the current numbers do
+# not yet prove a thesis break.
+_THESIS_COMMENTS = {
     "PODD": {
         "date": "2026-12-24",
-        "note": "new tubeless AID competitors challenge Omnipod share/growth durability",
         "comment": (
             "Competitive environment has changed: new tubeless AID entrants "
             "challenge Omnipod's differentiation. Only add if 2027 guidance "
@@ -1353,7 +1354,7 @@ def impairment_note(ticker):
 
 def comment_entry(ticker):
     """Return a dated dashboard comment for ticker, or None."""
-    rec = _THESIS_IMPAIRMENTS.get(ticker)
+    rec = _THESIS_IMPAIRMENTS.get(ticker) or _THESIS_COMMENTS.get(ticker)
     if not isinstance(rec, dict) or not rec.get("comment"):
         return None
     return {"date": rec.get("date", ""), "text": rec["comment"]}
