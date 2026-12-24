@@ -87,6 +87,13 @@ refreshing or extending the data.
   `republish-dashboard` GitHub workflow also watches `scoring/fundamentals_*.csv`
   on `main`, so a committed CSV-only update regenerates and republishes
   `docs/conviction.json` automatically.
+- **Research comments must stay current.** When a ticker research pass finds
+  new material thesis information that is not already captured in the dashboard
+  comment, update the dated comment registry in `scoring/score_holdings.py`,
+  regenerate `docs/conviction.json` and `docs/conviction_history.json`, run the
+  validation gate, commit, and push to `main`. Reserve `IMPAIRED` for confirmed
+  thesis breaks; use comment-only notes for buy-check risks that matter but do
+  not yet justify a score haircut.
 
 ### 2. Column schema
 

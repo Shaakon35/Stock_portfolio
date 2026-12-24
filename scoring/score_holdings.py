@@ -1310,10 +1310,46 @@ _CONV_FOOTNOTE = (
 # =========================================================================
 # These are NOT ordinary valuation/cycle worries. They mark names where a new
 # structural competitive/regulatory event makes the numeric forward-growth row
-# likely stale, so the deterministic scorer would otherwise keep over-ranking a
+# likely stale, or where a stale corporate-action ticker is no longer directly
+# buyable, so the deterministic scorer would otherwise keep over-ranking a
 # broken or paused thesis. Keep this list short and evidence-backed; normal
 # competition belongs in the usual F/V/C layers, not here.
 _THESIS_IMPAIRMENTS = {
+    "ALXN": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use AZN/AZN.L instead",
+        "comment": (
+            "Stale corporate-action ticker: Alexion was acquired by AstraZeneca. "
+            "Do not treat this as a standalone buy candidate; use AZN/AZN.L if "
+            "you want the surviving business exposure."
+        ),
+    },
+    "CERN": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use ORCL instead",
+        "comment": (
+            "Stale corporate-action ticker: Cerner was acquired by Oracle. Do not "
+            "buy from this row; use ORCL if you want the surviving business "
+            "exposure."
+        ),
+    },
+    "COG": {
+        "date": "2026-12-24",
+        "note": "stale merger ticker; use CTRA instead",
+        "comment": (
+            "Stale corporate-action ticker: the Cabot/Cimarex combination created "
+            "Coterra. Do not treat old COG as a standalone buy candidate; use CTRA "
+            "for the current line."
+        ),
+    },
+    "FB": {
+        "date": "2026-12-24",
+        "note": "stale renamed ticker; use META instead",
+        "comment": (
+            "Stale renamed ticker: Facebook changed to Meta Platforms / META. Do "
+            "not buy from this duplicate row; use the current META line."
+        ),
+    },
     # Fannie/Freddie now allow VantageScore 4.0, breaking the assumption that
     # FICO mortgage-score pricing/share is mechanically protected. The CSV row
     # still carries FY2026-style growth, so forward revenue/EPS need a manual
@@ -1326,6 +1362,48 @@ _THESIS_IMPAIRMENTS = {
             "share/pricing moat is no longer a clean assumption. Before buying, "
             "refresh FY2027 revenue/EPS growth and confirm the score segment is "
             "not losing share or price."
+        ),
+    },
+    "HFC": {
+        "date": "2026-12-24",
+        "note": "stale merger ticker; use DINO instead",
+        "comment": (
+            "Stale corporate-action ticker: HollyFrontier became HF Sinclair. Do "
+            "not treat HFC as a buy candidate; use DINO if you want the current "
+            "company."
+        ),
+    },
+    "MXIM": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use ADI instead",
+        "comment": (
+            "Stale corporate-action ticker: Maxim Integrated was acquired by Analog "
+            "Devices. Do not buy from this row; use ADI for the surviving exposure."
+        ),
+    },
+    "PBCT": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use MTB instead",
+        "comment": (
+            "Stale corporate-action ticker: People's United was acquired by M&T "
+            "Bank. Do not buy from this row; use MTB for the surviving bank."
+        ),
+    },
+    "PXD": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use XOM instead",
+        "comment": (
+            "Stale corporate-action ticker: Pioneer Natural Resources was acquired "
+            "by ExxonMobil. Do not buy from this row; use XOM for the surviving "
+            "exposure."
+        ),
+    },
+    "XLNX": {
+        "date": "2026-12-24",
+        "note": "stale acquired ticker; use AMD instead",
+        "comment": (
+            "Stale corporate-action ticker: Xilinx was acquired by AMD. Do not buy "
+            "from this row; use AMD for the surviving exposure."
         ),
     },
 }
@@ -1342,12 +1420,109 @@ _THESIS_COMMENTS = {
             "growth instead of pressuring Creative Cloud pricing."
         ),
     },
+    "ALAB": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI connectivity demand is strong, but hyperscaler/program concentration "
+            "can make the forward row stale quickly. Only add if Scorpio / PCIe "
+            "ramp breadth and customer diversification confirm the growth is not "
+            "one platform cycle."
+        ),
+    },
+    "AMD": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI GPU share is the buy-check. Only add if MI-series revenue, software "
+            "traction, and hyperscaler wins show AMD is gaining durable share rather "
+            "than only riding a memory/server replacement cycle."
+        ),
+    },
+    "ANET": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI Ethernet demand supports the score, but cloud customer concentration "
+            "is the risk. Only add if AI networking orders broaden beyond the top "
+            "hyperscalers and margins stay resilient."
+        ),
+    },
+    "APP": {
+        "date": "2026-12-24",
+        "comment": (
+            "Very strong score, but ad-platform quality/regulatory scrutiny can "
+            "change the multiple fast. Only add if ecommerce/AXON growth is clean "
+            "and retention/advertiser ROI stay visible."
+        ),
+    },
+    "ASML": {
+        "date": "2026-12-24",
+        "comment": (
+            "Still a core semi-cycle asset, but export controls and order timing are "
+            "the buy-check. Only add if backlog and EUV/High-NA demand offset China "
+            "restriction risk."
+        ),
+    },
+    "COHR": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI datacom optics support the score, but leverage, customer/program "
+            "concentration, and optical-cycle timing are the check. Only add if "
+            "datacom backlog converts without margin or balance-sheet stress."
+        ),
+    },
+    "CRDO": {
+        "date": "2026-12-24",
+        "comment": (
+            "High score but concentrated AI interconnect ramps can turn abruptly. "
+            "Only add if top-customer exposure broadens and new data-center programs "
+            "convert into durable revenue, not one customer cycle."
+        ),
+    },
+    "CLS": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI infrastructure demand is real, but hyperscaler concentration and "
+            "hardware-cycle volatility matter. Only add if ATS margins and customer "
+            "breadth confirm growth is not just one AI buildout wave."
+        ),
+    },
     "BMRN": {
         "date": "2026-12-24",
         "comment": (
             "Guidance still looks intact, but order timing and pipeline execution "
             "can move the number. Only add if Voxzogo demand and 2027 revenue "
             "guidance confirm growth is not a one-quarter timing benefit."
+        ),
+    },
+    "MSFT": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI capex is the buy-check, not an impairment. Only add if Azure AI "
+            "growth and Copilot monetization keep outrunning depreciation, power, "
+            "and margin pressure from the buildout."
+        ),
+    },
+    "MU": {
+        "date": "2026-12-24",
+        "comment": (
+            "Memory/HBM cycle risk remains high even with strong AI demand. Only add "
+            "if HBM share/pricing and DRAM supply discipline confirm this is not a "
+            "near-peak memory-cycle score."
+        ),
+    },
+    "NU": {
+        "date": "2026-12-24",
+        "comment": (
+            "Growth remains strong, but credit quality is the check. Only add if "
+            "Brazil/Mexico delinquency trends and funding costs stay controlled as "
+            "loan growth scales."
+        ),
+    },
+    "ORCL": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI cloud backlog supports the score, but capex/debt execution is the "
+            "buy-check. Only add if OCI revenue conversion and free cash flow prove "
+            "the buildout is profitable, not just backlog-heavy."
         ),
     },
     "HUBS": {
@@ -1366,6 +1541,22 @@ _THESIS_COMMENTS = {
             "and revenue reaccelerates by Q1 as management expects."
         ),
     },
+    "PEGA": {
+        "date": "2026-12-24",
+        "comment": (
+            "Watch sales-cycle and litigation overhang risk. Only add if remaining "
+            "performance obligation / ACV growth proves AI workflow demand is "
+            "accelerating faster than legal or enterprise-budget drag."
+        ),
+    },
+    "PLTR": {
+        "date": "2026-12-24",
+        "comment": (
+            "Momentum is strong but expectations are extreme. Only add if commercial "
+            "AIP expansion and government renewals keep compounding without margin "
+            "or contract-concentration deterioration."
+        ),
+    },
     "PODD": {
         "date": "2026-12-24",
         "comment": (
@@ -1381,6 +1572,22 @@ _THESIS_COMMENTS = {
             "Traffic/distribution risk matters at this score. Only add if logged-in "
             "users, Google/search referrals, and ad revenue guidance prove growth "
             "is not dependent on unstable external traffic."
+        ),
+    },
+    "RHM.DE": {
+        "date": "2026-12-24",
+        "comment": (
+            "Defense backlog is strong, but budget/order timing is the check. Only "
+            "add if munitions, vehicle, and cash-conversion guidance keep improving "
+            "rather than just reflecting peak defense urgency."
+        ),
+    },
+    "WPM": {
+        "date": "2026-12-24",
+        "comment": (
+            "Score is tied to precious-metals cycle and mine delivery. Only add if "
+            "stream production guidance and counterparty project execution support "
+            "cash flow without relying only on gold/silver prices."
         ),
     },
 }

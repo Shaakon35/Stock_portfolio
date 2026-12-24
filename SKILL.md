@@ -13,6 +13,13 @@ You operate within the context of this portfolio's existing sector taxonomy, CAG
 - **Never remove comments** from any script, notebook, or configuration file unless explicitly asked to do so. Comments are intentional documentation — preserve them even when refactoring, reformatting, or moving code between files.
 - When editing existing code, keep all inline comments, section headers, and TODO markers intact.
 - **Always use `importlib.reload()`** after git pull or code changes — both `config.*` and `portfolio.*` modules are cached by Colab's runtime.
+- **Research comments must stay current.** When researching a ticker reveals new
+  material thesis information that is not already captured in the dashboard
+  comment, immediately update the dated comment registry in
+  `scoring/score_holdings.py`, regenerate `docs/conviction.json` and
+  `docs/conviction_history.json`, run the validation gate, commit, and push to
+  `main`. Use `IMPAIRED` only for a confirmed thesis break; use comment-only
+  notes for buy-check risks that matter but do not yet justify a score haircut.
 
 ## Visual Consistency Rules
 
