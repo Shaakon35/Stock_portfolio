@@ -330,6 +330,7 @@ a { color: var(--accent); text-decoration: none; }
 .b-red   { color: var(--red);   background: var(--red-bg);   border-color: rgba(248,113,113,.25); }
 .b-blue  { color: var(--blue);  background: var(--blue-bg);  border-color: rgba(96,165,250,.25); }
 .b-mut   { color: var(--text-dim); background: var(--panel-hi); border-color: var(--border); }
+.flagrow { display: inline-flex; gap: 4px; flex-wrap: wrap; margin-left: 4px; vertical-align: middle; }
 
 .empty { text-align: center; color: var(--text-mut); padding: 60px 0; font-size: 15px; }
 
@@ -503,6 +504,55 @@ a { color: var(--accent); text-decoration: none; }
 }
 .plot-ico-off { color: var(--panel-hi); cursor: not-allowed; }
 .plot-ico-off:hover { color: var(--panel-hi); background: transparent; border-color: transparent; }
+
+/* Comment glyph in the final Stock-table column. */
+.td-comment { text-align: center; }
+.comment-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 22px; padding: 0;
+  border: 1px solid transparent; border-radius: 7px;
+  background: transparent; color: var(--text-dim);
+  cursor: pointer; transition: .15s;
+}
+.comment-ico-on {
+  color: var(--amber); background: var(--amber-bg);
+  border-color: rgba(245,196,81,.25);
+}
+.comment-ico-on:hover {
+  color: var(--accent); background: var(--green-bg);
+  border-color: var(--border-hi);
+}
+.comment-ico-off { color: var(--panel-hi); cursor: not-allowed; }
+.comment-modal {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(2,6,23,.68);
+}
+.comment-modal[hidden] { display: none; }
+.comment-card {
+  width: min(480px, 100%);
+  background: var(--panel); border: 1px solid var(--border-hi);
+  border-radius: var(--radius); padding: 22px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.36);
+  position: relative;
+}
+.comment-close {
+  position: absolute; top: 10px; right: 10px;
+  width: 28px; height: 28px; border: 1px solid var(--border);
+  border-radius: 7px; background: transparent; color: var(--text-dim);
+  cursor: pointer; font-size: 18px; line-height: 1;
+}
+.comment-close:hover { color: var(--accent); border-color: var(--accent); }
+.comment-meta {
+  font-size: 11px; color: var(--text-mut); letter-spacing: .4px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.comment-card h2 {
+  margin: 0 0 10px; font-size: 18px; letter-spacing: 0;
+}
+.comment-card p {
+  margin: 0; color: var(--text-dim); line-height: 1.6; font-size: 14px;
+}
 
 /* Two-column layout: ticker checkboxes | chart. */
 .plot-layout {

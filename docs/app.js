@@ -39,6 +39,7 @@ const GLOSSARY_CONV = [
   ["GAP", "Coverage < 75% — the score rests on thin data and should be trusted less."],
   ["PEAK?", "A cyclical whose low PEG is fake-cheap on peak-cycle earnings while the chart is extended (the memory/storage trap). Cuts cycle CONV ×0.85."],
   ["MARG?", "An early-cycle name whose net margin is compressing — the cycle tag and the margin data disagree (thesis unwinding or a stale tag). Annotation only; treat its VAL with caution."],
+  ["IMP", "Impaired thesis — a curated flag for names where a structural competitive or regulatory event likely makes the forward-growth inputs stale. The grade is forced to IMPAIRED and CONV is haircutted."],
   ["Held only", "Filter toggle: show just the names with a live position (Book % > 0), hiding watch-only candidates."],
   ["Wave (W1–W7)", "The AI-allocation basket: W1 Silicon, W2 Power, W3 DC-Infra, W4 Cloud, W5 Software, W6 Spec, W7 Diversify. ET = surfaced via ETF look-through."],
   ["Grade", "The strategy-aware verdict: PRIME / KEEP-DCA (buy), MOMENTUM / QUALITY (hold-ish), RICH (wait for a better price), AVOID / IMPAIRED (pass). N/A = no fundamentals page exists for the name (e.g. a physical-commodity trust), so it cannot be scored — not a negative verdict."],
@@ -75,6 +76,7 @@ const COLUMNS = [
   { key: "book_pct", label: "Book %",   align: "right",  num: true  },
   { key: "coverage", label: "Data %",   align: "right",  num: true  },
   { key: "plot",     label: "Plot",     align: "center", num: false, sortable: false },
+  { key: "comment",  label: "Comment",  align: "center", num: false, sortable: false },
 ];
 
 const state = {
@@ -136,7 +138,7 @@ async function boot() {
     payload = await res.json();
   } catch (e) {
     document.getElementById("tbody").innerHTML =
-      '<tr><td colspan="11" class="empty">Could not load conviction.json. ' +
+      '<tr><td colspan="12" class="empty">Could not load conviction.json. ' +
       'Run <code>PORTFOLIO_USE=ai python3 scoring/score_holdings.py --json</code> first.</td></tr>';
     return;
   }
@@ -243,10 +245,12 @@ function buildStats() {
   // hidden behind the top held name.
   const top = state.data.reduce((a, r) => r.conv > a.conv ? r : a, { conv: -1 });
   const book = held.reduce((s, r) => s + r.book_pct, 0);
+  const impaired = state.data.filter(r => r.impaired);
   const stats = [
     ["Held names", held.length],
     ["Avg conviction", avg.toFixed(2)],
     ["Top", top.ticker ? `${top.ticker} ${top.conv.toFixed(2)}` : "—"],
+    ["Impaired", impaired.length],
     ["Book covered", book.toFixed(0) + "%"],
     ["Total names", state.data.length],
   ];
@@ -338,6 +342,11 @@ function row(r) {
     : `<span class="mut">—</span>`;
 
   const gradeCell = noData ? "N/A" : r.grade;
+  const flags = [
+    r.peak ? `<span class="badge b-amber">PEAK</span>` : "",
+    r.marg ? `<span class="badge b-amber">MARG</span>` : "",
+    r.impaired ? `<span class="badge b-red" title="${r.impairment_note || "Impaired thesis"}">IMP</span>` : "",
+  ].filter(Boolean).join(" ");
   const convCell = noData
     ? `<span class="mut">—</span>`
     : `<b>${r.conv.toFixed(2)}</b>`;
@@ -347,12 +356,13 @@ function row(r) {
     <td class="td-tkr"><a href="https://finance.yahoo.com/quote/${r.ticker}" target="_blank" rel="noopener">${r.ticker}</a></td>
     <td class="mut">${r.wave}</td>
     <td>${STRAT_LABEL[r.strategy] || r.strategy}</td>
-    <td><span class="badge ${gc}">${gradeCell}</span></td>
+    <td><span class="badge ${gc}">${gradeCell}</span>${flags ? ` <span class="flagrow">${flags}</span>` : ""}</td>
     <td class="td-num td-conv" ${convStyle}>${convCell}</td>
     ${layer("F", r.F)}${layer("V", r.V)}${layer("C", r.C)}
     <td class="td-num">${bookStr}</td>
     <td class="td-num ${r.coverage < 75 ? "gap" : ""}">${r.coverage}</td>
     <td class="td-plot">${plotIconCell(r.ticker)}</td>
+    <td class="td-comment">${commentIconCell(r)}</td>
   </tr>`;
 }
 
@@ -372,6 +382,56 @@ function plotIconCell(ticker) {
   }
   return `<button type="button" class="plot-ico" title="Plot ${ticker}" ` +
          `onclick="openPlotFor('${ticker}')">${svg}</button>`;
+}
+
+function commentIconCell(r) {
+  const has = Boolean(r.comment);
+  const svg =
+    '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 3.5h10v7H6l-3 2.5V3.5z"/>' +
+    '<path d="M5.5 6h5M5.5 8.5h3"/></svg>';
+  if (!has) {
+    return `<span class="comment-ico comment-ico-off" title="No comment">${svg}</span>`;
+  }
+  return `<button type="button" class="comment-ico comment-ico-on" ` +
+         `title="Comment for ${r.ticker}" onclick="openCommentFor('${r.ticker}')">${svg}</button>`;
+}
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+
+function openCommentFor(ticker) {
+  const r = state.data.find(x => x.ticker === ticker);
+  if (!r || !r.comment) return;
+  let modal = document.getElementById("commentModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "commentModal";
+    modal.className = "comment-modal";
+    modal.innerHTML =
+      '<div class="comment-card" role="dialog" aria-modal="true" aria-labelledby="commentTitle">' +
+      '  <button type="button" class="comment-close" aria-label="Close comment" onclick="closeComment()">×</button>' +
+      '  <div class="comment-meta" id="commentDate"></div>' +
+      '  <h2 id="commentTitle"></h2>' +
+      '  <p id="commentText"></p>' +
+      '</div>';
+    modal.onclick = e => { if (e.target === modal) closeComment(); };
+    document.body.appendChild(modal);
+  }
+  document.getElementById("commentDate").textContent = r.comment_date || "Undated";
+  document.getElementById("commentTitle").textContent = `${r.ticker} comment`;
+  document.getElementById("commentText").textContent = r.comment;
+  modal.hidden = false;
+}
+
+function closeComment() {
+  const modal = document.getElementById("commentModal");
+  if (modal) modal.hidden = true;
 }
 
 // Reflect the active sort key/direction in the header arrows.

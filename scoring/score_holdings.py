@@ -1264,6 +1264,7 @@ def quadrant(eight, growth10):
 #   * data% < 75% (GAP) -> x coverage : a score on thin data is trusted less
 # Both are multiplicative and deterministic, so two runs stay byte-identical.
 _CONV_PEAK_HAIRCUT = 0.85        # [PEAK?] names: knock the fake-cheap rank down
+_CONV_IMPAIRMENT_HAIRCUT = 0.70  # curated thesis impairment -> keep visible, demote
 
 
 def conviction(growth10, eight, layers, binding_val, peak, coverage):
@@ -1302,6 +1303,70 @@ _CONV_FOOTNOTE = (
     "        sub-75%-data name is scaled by its coverage. Unlike the quadrant,\n"
     "        CONV ranks VRT above COHR when VRT is better on F/V/C/8PT."
 )
+
+
+# =========================================================================
+# 5a-2. CURATED THESIS IMPAIRMENTS — when the forward inputs are stale
+# =========================================================================
+# These are NOT ordinary valuation/cycle worries. They mark names where a new
+# structural competitive/regulatory event makes the numeric forward-growth row
+# likely stale, so the deterministic scorer would otherwise keep over-ranking a
+# broken or paused thesis. Keep this list short and evidence-backed; normal
+# competition belongs in the usual F/V/C layers, not here.
+_THESIS_IMPAIRMENTS = {
+    # Fannie/Freddie now allow VantageScore 4.0, breaking the assumption that
+    # FICO mortgage-score pricing/share is mechanically protected. The CSV row
+    # still carries FY2026-style growth, so forward revenue/EPS need a manual
+    # reset before this can be treated as a clean DCA compounder again.
+    "FICO": {
+        "date": "2026-12-24",
+        "note": "VantageScore/FHFA mortgage-score competition makes forward growth stale",
+        "comment": (
+            "Fannie/Freddie now allow VantageScore 4.0, so FICO's mortgage-score "
+            "share/pricing moat is no longer a clean assumption. Before buying, "
+            "refresh FY2027 revenue/EPS growth and confirm the score segment is "
+            "not losing share or price."
+        ),
+    },
+
+    # New tubeless AID patch-pump entrants (Tandem Mobi Tubeless; Beta Bionics
+    # Mint) directly attack Omnipod's tubeless differentiation. Growth is still
+    # good, but 2027 guidance must prove share durability before adding.
+    "PODD": {
+        "date": "2026-12-24",
+        "note": "new tubeless AID competitors challenge Omnipod share/growth durability",
+        "comment": (
+            "Competitive environment has changed: new tubeless AID entrants "
+            "challenge Omnipod's differentiation. Only add if 2027 guidance "
+            "confirms Omnipod growth durability despite Tandem Mobi Tubeless / "
+            "Beta Bionics Mint competition."
+        ),
+    },
+}
+
+
+def impairment_note(ticker):
+    """Return the curated thesis-impairment note for ticker, or None."""
+    rec = _THESIS_IMPAIRMENTS.get(ticker)
+    return rec.get("note") if isinstance(rec, dict) else rec
+
+
+def comment_entry(ticker):
+    """Return a dated dashboard comment for ticker, or None."""
+    rec = _THESIS_IMPAIRMENTS.get(ticker)
+    if not isinstance(rec, dict) or not rec.get("comment"):
+        return None
+    return {"date": rec.get("date", ""), "text": rec["comment"]}
+
+
+def thesis_impaired(ticker):
+    """True when a ticker has a curated stale-thesis / stale-forward-input flag."""
+    return impairment_note(ticker) is not None
+
+
+def impairment_adjust(conv, ticker):
+    """Apply the curated impairment haircut to a conviction score."""
+    return conv * _CONV_IMPAIRMENT_HAIRCUT if thesis_impaired(ticker) else conv
 
 
 def dca_conviction(quality10, layers, binding_val, richness, coverage):
@@ -1440,7 +1505,11 @@ def strategy_grade(r, f):
     score 0..10) where primary is DCA-quality for dca, else the Growth score."""
     if r["strategy"] == "dca":
         q10, rich, _ = dca_quality(r["ticker"], f)
+        if thesis_impaired(r["ticker"]):
+            return "IMPAIRED", q10, rich
         return dca_grade(q10, rich, f), q10, rich
+    if thesis_impaired(r["ticker"]):
+        return "IMPAIRED", r["growth10"], None
     return r["quad"], r["growth10"], None
 
 
@@ -2177,9 +2246,9 @@ def render_by_strategy(results, fund, args):
     for r in dca:
         f = fund.get(r["ticker"], {})
         q10, rich, _ = dca_quality(r["ticker"], f)
-        dconv = dca_conviction(q10, r["layers"], r["layers"][r["binding"]],
-                               rich, r["coverage"])
-        dca_scored.append((r, q10, rich, dca_grade(q10, rich, f), dconv))
+        dconv = r["conviction_dca"]
+        grade = "IMPAIRED" if r["impaired"] else dca_grade(q10, rich, f)
+        dca_scored.append((r, q10, rich, grade, dconv))
     dca_scored.sort(key=lambda x: -x[4])           # rank by DCA CONVICTION
     print("\n-- DCA (steady compounders; buy on schedule) "
           "--------------------------")
@@ -2187,7 +2256,8 @@ def render_by_strategy(results, fund, args):
           f"{'QUALITY':>7s} {'RICHNESS':>8s} {'grade':9s} {'F':>4s} {'V':>4s} "
           f"{'C':>4s} {'bind':5s} {'data%':>5s}")
     for r, q10, rich, grade, dconv in dca_scored:
-        flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "")
+        flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "") \
+            + (" [IMPAIRED]" if r["impaired"] else "")
         print(f"   {r['ticker']:10s} {r['wave']:3s} {r['book_pct']:5.2f} "
               f"{dconv:5.2f} "
               f"{q10:7.1f} {rich:8.2f} {grade:9s} {_layer_cell(r['layers'])} "
@@ -2195,7 +2265,7 @@ def render_by_strategy(results, fund, args):
               f"{_cov_cell(r['coverage'])}{flags}")
     for grade, desc in [("KEEP-DCA", "durable + reasonably priced -> keep buying"),
                         ("RICH", "quality intact but price extended -> slow buys"),
-                        ("IMPAIRED", "business cracking -> pause / reduce")]:
+                        ("IMPAIRED", "thesis/forward inputs stale -> pause / reduce")]:
         names = [r["ticker"] for r, _, _, g, _ in dca_scored if g == grade]
         print(f"     {grade:9s} ({len(names):2d}) {desc}")
         if names:
@@ -2218,7 +2288,8 @@ def render_by_strategy(results, fund, args):
               f"{'GROWTH':>6s} {'8PT':>4s} {'quadrant':10s} {'F':>4s} {'V':>4s} "
               f"{'C':>4s} {'bind':5s} {'data%':>5s}")
         for r in grp:
-            flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "")
+            flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "") \
+                + (" [IMPAIRED]" if r["impaired"] else "")
             print(f"   {r['ticker']:10s} {r['wave']:3s} {r['book_pct']:5.2f} "
                   f"{r['conviction']:5.2f} "
                   f"{r['growth10']:6.1f} {r['eight']:4.2f} {r['quad']:10s} "
@@ -2261,9 +2332,14 @@ def build_results(csv_path):
         cov = _coverage(f)
         peak = peak_trap(t, f, info)
         marg = margin_flag(t, f, info)
-        conv = conviction(g10, eight, layers, layers[binding], peak, cov)
+        impaired = thesis_impaired(t)
+        imp_note = impairment_note(t)
+        comment = comment_entry(t)
+        conv = impairment_adjust(
+            conviction(g10, eight, layers, layers[binding], peak, cov), t)
         q10, rich, _ = dca_quality(t, f)
-        conv_dca = dca_conviction(q10, layers, layers[binding], rich, cov)
+        conv_dca = impairment_adjust(
+            dca_conviction(q10, layers, layers[binding], rich, cov), t)
         conv_unified = conv_dca if info.get("strategy") == "dca" else conv
         grade, _prim, _rich = strategy_grade(
             {**info, "quad": quadrant(eight, g10), "growth10": g10}, f)
@@ -2273,7 +2349,8 @@ def build_results(csv_path):
                         "conviction": conv, "conviction_dca": conv_dca,
                         "conviction_unified": conv_unified, "grade": grade,
                         "layers": layers, "binding": binding, "peak": peak,
-                        "marg": marg})
+                        "marg": marg, "impaired": impaired,
+                        "impairment_note": imp_note, "comment": comment})
     results.sort(key=lambda r: -r["conviction_unified"])
     return results
 
@@ -2302,6 +2379,10 @@ def export_json(csv_path, out_path):
             "coverage": round(r["coverage"] * 100),
             "peak": bool(r["peak"]),
             "marg": bool(r["marg"]),
+            "impaired": bool(r["impaired"]),
+            "impairment_note": r.get("impairment_note") or "",
+            "comment_date": (r.get("comment") or {}).get("date", ""),
+            "comment": (r.get("comment") or {}).get("text", ""),
             "has_data": bool(r["has_data"]),
         })
     payload = {
@@ -2485,12 +2566,17 @@ def main():
         cov = _coverage(f)
         peak = peak_trap(t, f, info)
         marg = margin_flag(t, f, info)
-        conv = conviction(g10, eight, layers, layers[binding], peak, cov)
+        impaired = thesis_impaired(t)
+        imp_note = impairment_note(t)
+        comment = comment_entry(t)
+        conv = impairment_adjust(
+            conviction(g10, eight, layers, layers[binding], peak, cov), t)
         # DCA names get the schedule-appropriate variant; the unified conviction
         # routes each name to the rubric that matches its job so a single column
         # / --sort is apples-to-apples across strategies.
         q10, rich, _ = dca_quality(t, f)
-        conv_dca = dca_conviction(q10, layers, layers[binding], rich, cov)
+        conv_dca = impairment_adjust(
+            dca_conviction(q10, layers, layers[binding], rich, cov), t)
         conv_unified = conv_dca if info.get("strategy") == "dca" else conv
         results.append({**info, "eight": eight, "growth10": g10, "blend": blend,
                         "quad": quadrant(eight, g10), "eps_f": eps_f,
@@ -2499,7 +2585,8 @@ def main():
                         "conviction_dca": conv_dca,
                         "conviction_unified": conv_unified,
                         "layers": layers, "binding": binding,
-                        "peak": peak, "marg": marg})
+                        "peak": peak, "marg": marg, "impaired": impaired,
+                        "impairment_note": imp_note, "comment": comment})
 
     keyf = {"growth": lambda r: -r["growth10"],
             "eight": lambda r: -r["eight"],
@@ -2533,7 +2620,8 @@ def main():
                f"{r['eps_f']:5.2f}"
         if args.blend:
             line += f" {r['blend']:5.2f}"
-        flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "")
+        flags = (" [PEAK?]" if r["peak"] else "") + (" [MARG?]" if r["marg"] else "") \
+            + (" [IMPAIRED]" if r["impaired"] else "")
         line += f" {_layer_cell(r['layers'])} " \
                 f"{_LAYER_ABBR[r['binding']]:5s} " \
                 f"{_cov_cell(r['coverage'])}{flags}"
