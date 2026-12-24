@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-24 10:08 UTC",
+  "generated_utc": "2026-12-24 10:13 UTC",
   "csv": "fundamentals_2026-12-21.csv",
   "count": 2452,
   "held_count": 48,
@@ -84,8 +84,8 @@
       "marg": false,
       "impaired": false,
       "impairment_note": "",
-      "comment_date": "",
-      "comment": "",
+      "comment_date": "2026-12-24",
+      "comment": "Traffic/distribution risk matters at this score. Only add if logged-in users, Google/search referrals, and ad revenue guidance prove growth is not dependent on unstable external traffic.",
       "has_data": true
     },
     {
@@ -609,8 +609,8 @@
       "marg": false,
       "impaired": false,
       "impairment_note": "",
-      "comment_date": "",
-      "comment": "",
+      "comment_date": "2026-12-24",
+      "comment": "Customer-add / SMB demand is the key watch item. Only add if net new customers, CRPO/billings, and AI-seat monetization show durable reacceleration.",
       "has_data": true
     },
     {
@@ -735,8 +735,8 @@
       "marg": false,
       "impaired": false,
       "impairment_note": "",
-      "comment_date": "",
-      "comment": "",
+      "comment_date": "2026-12-24",
+      "comment": "One historically large customer program ended and creates a Q4 revenue gap. Treat as cycle-watch only; add if replacement programs are live and revenue reaccelerates by Q1 as management expects.",
       "has_data": true
     },
     {
@@ -924,8 +924,8 @@
       "marg": false,
       "impaired": false,
       "impairment_note": "",
-      "comment_date": "",
-      "comment": "",
+      "comment_date": "2026-12-24",
+      "comment": "AI disruption is the buy-check, not yet an impairment. Only add if Digital Media net-new ARR / AI-first ARR keep converting into paid growth instead of pressuring Creative Cloud pricing.",
       "has_data": true
     },
     {
@@ -1155,8 +1155,8 @@
       "marg": false,
       "impaired": false,
       "impairment_note": "",
-      "comment_date": "",
-      "comment": "",
+      "comment_date": "2026-12-24",
+      "comment": "Guidance still looks intact, but order timing and pipeline execution can move the number. Only add if Voxzogo demand and 2027 revenue guidance confirm growth is not a one-quarter timing benefit.",
       "has_data": true
     },
     {

@@ -1334,6 +1334,38 @@ _THESIS_IMPAIRMENTS = {
 # "watch before adding" notes where the risk is real but the current numbers do
 # not yet prove a thesis break.
 _THESIS_COMMENTS = {
+    "ADBE": {
+        "date": "2026-12-24",
+        "comment": (
+            "AI disruption is the buy-check, not yet an impairment. Only add if "
+            "Digital Media net-new ARR / AI-first ARR keep converting into paid "
+            "growth instead of pressuring Creative Cloud pricing."
+        ),
+    },
+    "BMRN": {
+        "date": "2026-12-24",
+        "comment": (
+            "Guidance still looks intact, but order timing and pipeline execution "
+            "can move the number. Only add if Voxzogo demand and 2027 revenue "
+            "guidance confirm growth is not a one-quarter timing benefit."
+        ),
+    },
+    "HUBS": {
+        "date": "2026-12-24",
+        "comment": (
+            "Customer-add / SMB demand is the key watch item. Only add if net new "
+            "customers, CRPO/billings, and AI-seat monetization show durable "
+            "reacceleration."
+        ),
+    },
+    "INOD": {
+        "date": "2026-12-24",
+        "comment": (
+            "One historically large customer program ended and creates a Q4 revenue "
+            "gap. Treat as cycle-watch only; add if replacement programs are live "
+            "and revenue reaccelerates by Q1 as management expects."
+        ),
+    },
     "PODD": {
         "date": "2026-12-24",
         "comment": (
@@ -1341,6 +1373,14 @@ _THESIS_COMMENTS = {
             "challenge Omnipod's differentiation. Only add if 2027 guidance "
             "confirms Omnipod growth durability despite Tandem Mobi Tubeless / "
             "Beta Bionics Mint competition."
+        ),
+    },
+    "RDDT": {
+        "date": "2026-12-24",
+        "comment": (
+            "Traffic/distribution risk matters at this score. Only add if logged-in "
+            "users, Google/search referrals, and ad revenue guidance prove growth "
+            "is not dependent on unstable external traffic."
         ),
     },
 }
