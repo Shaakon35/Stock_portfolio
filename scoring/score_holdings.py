@@ -1394,6 +1394,15 @@ _STALE_TICKERS = {
             "Bank. Do not buy from this row; use MTB for the surviving bank."
         ),
     },
+    "PSTG": {
+        "date": "2026-12-28",
+        "note": "stale renamed ticker; use P instead",
+        "comment": (
+            "Stale ticker: Pure Storage / Everpure changed its NYSE ticker from "
+            "PSTG to P. Do not treat PSTG as a standalone buy candidate; use P "
+            "for the current line."
+        ),
+    },
     "PXD": {
         "date": "2026-12-24",
         "note": "stale acquired ticker; use XOM instead",

@@ -3324,10 +3324,14 @@ WATCHLIST = {
              "area": "Enterprise data storage (NetApp)",
              "note": "Storage management; FCF+, dividend. Slow DCA-grade, "
                      "AI-data tailwind optional."},
+    "P":    {"strategy": "cycle",    "pos": "Mid",      "cagr": (10, 22),
+             "area": "All-flash arrays for AI (Everpure / Pure Storage)",
+             "note": "Formerly PSTG. High-perf flash for AI clusters; "
+                     "growthier cyclical. Buy dips."},
     "PSTG": {"strategy": "cycle",    "pos": "Mid",      "cagr": (10, 22),
-             "area": "All-flash arrays for AI (Pure Storage)",
-             "note": "High-perf flash for AI clusters; growthier cyclical. "
-                     "Buy dips."},
+             "area": "Stale renamed ticker (use P)",
+             "note": "Old Pure Storage ticker; kept only for historical "
+                     "coverage. Use P for the current buyable line."},
     "HPQ":  {"strategy": "dca",      "pos": "Late",     "cagr": (2, 8),
              "area": "PC/print client devices (HP Inc)",
              "note": "Defensive value; AI-PC refresh optional upside. "

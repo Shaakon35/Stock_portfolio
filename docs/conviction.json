@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-28 11:31 UTC",
+  "generated_utc": "2026-12-28 11:33 UTC",
   "csv": "fundamentals_2026-12-21.csv",
-  "count": 2452,
+  "count": 2453,
   "held_count": 48,
   "records": [
     {
@@ -2213,7 +2213,7 @@
       "has_data": true
     },
     {
-      "ticker": "PSTG",
+      "ticker": "P",
       "wave": "WL",
       "held": false,
       "book_pct": 0.0,
@@ -26306,6 +26306,30 @@
       "stale_note": "",
       "comment_date": "",
       "comment": "",
+      "has_data": true
+    },
+    {
+      "ticker": "PSTG",
+      "wave": "WL",
+      "held": false,
+      "book_pct": 0.0,
+      "strategy": "cycle",
+      "conv": 5.48,
+      "grade": "STALE",
+      "F": 8.1,
+      "V": 9.6,
+      "C": 5.9,
+      "binding": "C",
+      "coverage": 100,
+      "peak": false,
+      "marg": false,
+      "impaired": false,
+      "stale": true,
+      "breakout_watch": "",
+      "impairment_note": "",
+      "stale_note": "stale renamed ticker; use P instead",
+      "comment_date": "2026-12-28",
+      "comment": "Stale ticker: Pure Storage / Everpure changed its NYSE ticker from PSTG to P. Do not treat PSTG as a standalone buy candidate; use P for the current line.",
       "has_data": true
     },
     {
