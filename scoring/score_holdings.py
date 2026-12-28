@@ -1849,11 +1849,14 @@ def stale_adjust(conv, ticker):
 
 
 def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
-    """Return WATCH / BREAKOUT WATCH for momentum-rerating candidates.
+    """Return WATCH / BREAKOUT WATCH / EXTENDED WATCH for rerating candidates.
 
     This is deliberately a FLAG, not a conviction boost. CONV keeps doing entry
     discipline; this label catches high-gross, FCF-positive software/AI names
-    whose score is suppressed mainly because the chart already rerated.
+    whose score is suppressed mainly because the chart is rerating. A move >50%
+    above the 200DMA is already too extended for "breakout watch"; it becomes
+    EXTENDED WATCH so the dashboard says "wait for reset / pullback" instead of
+    implying a fresh entry.
     """
     if (thesis_impaired(ticker) or stale_ticker(ticker)
             or info.get("strategy") != "cycle"):
@@ -1870,6 +1873,12 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
 
     fwd_rev = f.get("fwd_rev_growth") or 0.0
     fwd_eps = f.get("fwd_eps_growth") or 0.0
+    strong_rerating = (
+        growth10 >= 6.0 or fwd_rev >= 30.0
+        or (quality10 >= 6.5 and fwd_eps >= 40.0)
+    )
+    if ext > 50.0:
+        return "EXTENDED WATCH" if strong_rerating else "WATCH"
     if (growth10 >= 6.0 or fwd_rev >= 30.0
             or (quality10 >= 6.5 and fwd_eps >= 40.0)):
         return "BREAKOUT WATCH"
