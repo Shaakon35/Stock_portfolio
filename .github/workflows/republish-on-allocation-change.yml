@@ -24,6 +24,8 @@ on:
       - "portfolio/AI_allocations.py"
       - "scoring/fundamentals_*.csv"
       - "scoring/score_holdings.py"
+      - "scoring/export_valuation.py"
+      - "scoring/alphaspread_manual.csv"
 
 concurrency:
   group: republish-dashboard
@@ -60,12 +62,13 @@ jobs:
           # committed CSV expansion/refresh changed the deterministic snapshot.
           python3 scoring/score_holdings.py --json docs/conviction.json
           python3 scoring/export_conviction_history.py --out docs/conviction_history.json
+          python3 scoring/export_valuation.py --out docs/valuation.json
 
       - name: Validation gate
         run: |
           set -euo pipefail
           # 1. compiles
-          python3 -m py_compile scoring/score_holdings.py portfolio/AI_allocations.py
+          python3 -m py_compile scoring/score_holdings.py scoring/export_valuation.py portfolio/AI_allocations.py
           # 2. deterministic — two scoring runs must be byte-identical
           python3 scoring/score_holdings.py --by-strategy --watchlist > /tmp/r1.txt 2>&1
           python3 scoring/score_holdings.py --by-strategy --watchlist > /tmp/r2.txt 2>&1
@@ -83,7 +86,7 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/conviction.json docs/conviction_history.json
+          git add docs/conviction.json docs/conviction_history.json docs/valuation.json
           if git diff --cached --quiet; then
             echo "dashboard JSON already up to date — nothing to publish."
             exit 0
@@ -101,8 +104,8 @@ jobs:
             git fetch origin main
             if ! git rebase origin/main; then
               echo "Rebase conflict on dashboard JSON — keeping our regenerated version."
-              git checkout --theirs docs/conviction.json docs/conviction_history.json 2>/dev/null || true
-              git add docs/conviction.json docs/conviction_history.json
+              git checkout --theirs docs/conviction.json docs/conviction_history.json docs/valuation.json 2>/dev/null || true
+              git add docs/conviction.json docs/conviction_history.json docs/valuation.json
               git rebase --continue
             fi
           done

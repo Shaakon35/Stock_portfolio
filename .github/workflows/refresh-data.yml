@@ -107,6 +107,7 @@ jobs:
           set -euo pipefail
           python3 scoring/score_holdings.py --csv "${{ steps.snap.outputs.csv }}" --json docs/conviction.json
           python3 scoring/export_conviction_history.py --out docs/conviction_history.json
+          python3 scoring/export_valuation.py --csv "${{ steps.snap.outputs.csv }}" --out docs/valuation.json
 
       - name: Refresh Plot-tab price history
         run: |
@@ -130,12 +131,16 @@ jobs:
           sys.exit(0 if ratio>=0.80 else 1)" \
             || { echo '::error::Plot history coverage below 80% — likely rate-limited. Keeping previous plot_history.json.'; rm -f docs/plot_history.new.json; exit 1; }
           mv docs/plot_history.new.json docs/plot_history.json
+          # Recompute valuation after plot_history refresh so model prices for
+          # names without manual AlphaSpread entries use the latest committed
+          # price series close.
+          python3 scoring/export_valuation.py --csv "${{ steps.snap.outputs.csv }}" --out docs/valuation.json
 
       - name: Validation gate
         run: |
           set -euo pipefail
           # 1. compiles
-          python3 -m py_compile scoring/score_holdings.py
+          python3 -m py_compile scoring/score_holdings.py scoring/export_valuation.py
           # 2. deterministic — two scoring runs must be byte-identical
           python3 scoring/score_holdings.py --csv "${{ steps.snap.outputs.csv }}" --by-strategy --watchlist > /tmp/r1.txt 2>&1
           python3 scoring/score_holdings.py --csv "${{ steps.snap.outputs.csv }}" --by-strategy --watchlist > /tmp/r2.txt 2>&1
@@ -153,7 +158,7 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scoring/fundamentals_*.csv docs/conviction.json docs/conviction_history.json docs/plot_history.json
+          git add scoring/fundamentals_*.csv docs/conviction.json docs/conviction_history.json docs/valuation.json docs/plot_history.json
           if git diff --cached --quiet; then
             echo "No data changes — nothing to commit."
             exit 0
@@ -167,7 +172,7 @@ jobs:
           # wins (--theirs = the commit being replayed during a rebase), so the
           # loop resolves it and retries instead of aborting under `set -e`.
           export GIT_EDITOR=true
-          GEN="scoring/fundamentals_*.csv docs/conviction.json docs/conviction_history.json docs/plot_history.json"
+          GEN="scoring/fundamentals_*.csv docs/conviction.json docs/conviction_history.json docs/valuation.json docs/plot_history.json"
           for attempt in 1 2 3 4 5; do
             if git push; then
               echo "Pushed on attempt $attempt."

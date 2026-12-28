@@ -81,9 +81,29 @@ const COLUMNS = [
   { key: "comment",  label: "Comment",  align: "center", num: false, sortable: false },
 ];
 
+const VALUATION_COLUMNS = [
+  { key: "ticker", label: "Ticker", align: "left", num: false },
+  { key: "held", label: "Held", align: "center", num: false },
+  { key: "price", label: "Price", align: "right", num: true },
+  { key: "relative_value", label: "Relative Value", align: "right", num: true },
+  { key: "relative_upside_pct", label: "Rel. Upside", align: "right", num: true },
+  { key: "dcf_value", label: "DCF Value", align: "right", num: true },
+  { key: "dcf_upside_pct", label: "DCF Upside", align: "right", num: true },
+  { key: "alpha_spread_value", label: "AlphaSpread", align: "right", num: true },
+  { key: "alpha_spread_asof", label: "Alpha Date", align: "left", num: false },
+  { key: "alpha_spread_price", label: "Alpha Price", align: "right", num: true },
+  { key: "conv", label: "CONV", align: "right", num: true },
+  { key: "grade", label: "Grade", align: "left", num: false },
+];
+
 const state = {
   data: [], view: "stock", wave: "ALL", q: "", heldOnly: false,
   sortKey: "conv", sortDir: -1,   // -1 = descending, 1 = ascending
+};
+
+const valuationState = {
+  data: [], q: "", heldOnly: true,
+  sortKey: "dcf_upside_pct", sortDir: -1,
 };
 
 // Price history for the Plot tab, loaded from plot_history.json:
@@ -98,6 +118,11 @@ let CONV_HISTORY = {};
 // { ticker: { low, high, source, note } }. Absolute prices; shaded on the Plot
 // tab only when a SINGLE ticker is selected. Empty until loaded.
 let BUY_ZONES = {};
+
+// Formula fair values + optional manual AlphaSpread reference values, loaded
+// from valuation.json. This is deterministic and generated from the committed
+// fundamentals snapshot by scoring/export_valuation.py.
+let VALUATION_PAYLOAD = null;
 
 // Plot-tab UI state. Series are rebased to % change so different price levels
 // compare directly; the range picks the trailing window (default 5y).
@@ -181,6 +206,22 @@ async function boot() {
     CONV_HISTORY = {};
   }
 
+  // Valuation table. Optional: the rest of the dashboard still works if the
+  // generated artifact is missing.
+  try {
+    const vres = await fetch("valuation.json", { cache: "no-store" });
+    VALUATION_PAYLOAD = await vres.json();
+    valuationState.data = VALUATION_PAYLOAD.records || [];
+    const meta = document.getElementById("valuationFootMeta");
+    if (meta) {
+      meta.textContent = `Generated ${VALUATION_PAYLOAD.generated_utc} · ` +
+        `${VALUATION_PAYLOAD.count || 0} names · ` +
+        `${VALUATION_PAYLOAD.manual_alpha_count || 0} AlphaSpread manual values`;
+    }
+  } catch (e) {
+    valuationState.data = [];
+  }
+
   // Default the Plot tab to every held name that has price history, so the
   // chart opens pre-populated with the active book instead of empty.
   for (const r of state.data) {
@@ -197,7 +238,9 @@ async function boot() {
   buildStats();
   buildGlossary();
   buildHead();
+  buildValuationHead();
   wireControls();
+  wireValuationControls();
   wirePlotControls();
   wireConvPlotControls();
   render();
@@ -313,6 +356,40 @@ function wireControls() {
   };
 }
 
+function buildValuationHead() {
+  const thead = document.getElementById("valuationThead");
+  if (!thead) return;
+  thead.innerHTML = "<tr>" + VALUATION_COLUMNS.map(c =>
+    `<th data-key="${c.key}" class="th-${c.align}${c.num ? " th-num" : ""}">` +
+    `<span class="th-lab">${c.label}</span><span class="th-arrow"></span></th>`
+  ).join("") + "</tr>";
+  thead.querySelectorAll("th").forEach(th => {
+    th.onclick = () => {
+      const k = th.dataset.key;
+      if (valuationState.sortKey === k) valuationState.sortDir *= -1;
+      else {
+        valuationState.sortKey = k;
+        const col = VALUATION_COLUMNS.find(c => c.key === k);
+        valuationState.sortDir = col && col.num ? -1 : 1;
+      }
+      renderValuation();
+    };
+  });
+}
+
+function wireValuationControls() {
+  const search = document.getElementById("valuationSearch");
+  if (search) search.oninput = e => {
+    valuationState.q = e.target.value.trim().toUpperCase();
+    renderValuation();
+  };
+  const held = document.getElementById("valuationHeldOnly");
+  if (held) held.onchange = e => {
+    valuationState.heldOnly = e.target.checked;
+    renderValuation();
+  };
+}
+
 function sortRows(rows) {
   const k = state.sortKey, dir = state.sortDir;
   const col = COLUMNS.find(c => c.key === k);
@@ -323,6 +400,74 @@ function sortRows(rows) {
     av = String(av ?? ""); bv = String(bv ?? "");
     return av.localeCompare(bv) * dir;
   });
+}
+
+function sortValuationRows(rows) {
+  const k = valuationState.sortKey, dir = valuationState.sortDir;
+  const col = VALUATION_COLUMNS.find(c => c.key === k);
+  const num = col && col.num;
+  return rows.sort((a, b) => {
+    let av = a[k], bv = b[k];
+    if (num) return ((av ?? -Infinity) - (bv ?? -Infinity)) * dir;
+    av = String(av ?? ""); bv = String(bv ?? "");
+    return av.localeCompare(bv) * dir;
+  });
+}
+
+function money(v) {
+  return v == null ? '<span class="mut">—</span>' : `$${Number(v).toFixed(2)}`;
+}
+
+function pctCell(v) {
+  if (v == null) return '<span class="mut">—</span>';
+  const cls = v >= 10 ? "up-good" : v <= -10 ? "up-bad" : "mut";
+  return `<span class="${cls}">${v >= 0 ? "+" : ""}${Number(v).toFixed(1)}%</span>`;
+}
+
+function valuationRow(r) {
+  const gradeClass = GRADE_CLASS[r.grade] || "b-mut";
+  const conv = r.conv == null
+    ? '<span class="mut">—</span>'
+    : `<b>${Number(r.conv).toFixed(2)}</b>`;
+  const convStyle = r.conv == null ? "" : `style="color:${convTextColor(r.conv)}"`;
+  const held = r.held ? '<span class="badge b-green">HELD</span>' : '<span class="mut">—</span>';
+  return `<tr>
+    <td class="td-tkr"><a href="https://finance.yahoo.com/quote/${r.ticker}" target="_blank" rel="noopener">${r.ticker}</a></td>
+    <td class="td-center">${held}</td>
+    <td class="td-num">${money(r.price)}</td>
+    <td class="td-num">${money(r.relative_value)}</td>
+    <td class="td-num">${pctCell(r.relative_upside_pct)}</td>
+    <td class="td-num">${money(r.dcf_value)}</td>
+    <td class="td-num">${pctCell(r.dcf_upside_pct)}</td>
+    <td class="td-num">${money(r.alpha_spread_value)}</td>
+    <td>${r.alpha_spread_asof || '<span class="mut">—</span>'}</td>
+    <td class="td-num">${money(r.alpha_spread_price)}</td>
+    <td class="td-num td-conv" ${convStyle}>${conv}</td>
+    <td><span class="badge ${gradeClass}">${r.grade || "—"}</span></td>
+  </tr>`;
+}
+
+function syncValuationHead() {
+  document.querySelectorAll("#valuationThead th").forEach(th => {
+    const on = th.dataset.key === valuationState.sortKey;
+    th.classList.toggle("sorted", on);
+    const arrow = th.querySelector(".th-arrow");
+    arrow.textContent = on ? (valuationState.sortDir === -1 ? "▼" : "▲") : "";
+  });
+}
+
+function renderValuation() {
+  let rows = [...valuationState.data];
+  if (valuationState.heldOnly) rows = rows.filter(r => r.held);
+  if (valuationState.q) {
+    rows = rows.filter(r => String(r.ticker || "").toUpperCase().includes(valuationState.q));
+  }
+  rows = sortValuationRows(rows);
+  const tbody = document.getElementById("valuationTbody");
+  const empty = document.getElementById("valuationEmpty");
+  if (tbody) tbody.innerHTML = rows.map(valuationRow).join("");
+  if (empty) empty.hidden = rows.length > 0;
+  syncValuationHead();
 }
 
 // A single table row.
@@ -454,15 +599,19 @@ function render() {
   const isAbout = state.view === "about";
   const isPlot = state.view === "plot";
   const isConvPlot = state.view === "convplot";
-  document.getElementById("dashboardView").hidden = isAbout || isPlot || isConvPlot;
+  const isValuation = state.view === "valuation";
+  document.getElementById("dashboardView").hidden = isAbout || isPlot || isConvPlot || isValuation;
   document.getElementById("aboutView").hidden = !isAbout;
   const plotView = document.getElementById("plotView");
   if (plotView) plotView.hidden = !isPlot;
   const convPlotView = document.getElementById("convPlotView");
   if (convPlotView) convPlotView.hidden = !isConvPlot;
+  const valuationView = document.getElementById("valuationView");
+  if (valuationView) valuationView.hidden = !isValuation;
   if (isAbout) return;
   if (isPlot) { renderPlot(); return; }
   if (isConvPlot) { renderConvPlot(); return; }
+  if (isValuation) { renderValuation(); return; }
 
   let rows = [...state.data];
   if (state.heldOnly) rows = rows.filter(r => r.held);

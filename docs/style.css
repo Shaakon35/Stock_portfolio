@@ -297,6 +297,7 @@ a { color: var(--accent); text-decoration: none; }
 .dt tbody tr:last-child td { border-bottom: none; }
 
 .td-num   { text-align: right; }
+.td-center { text-align: center; }
 .td-tkr   { font-weight: 800; letter-spacing: -.2px; }
 .td-tkr a { color: var(--text); }
 .td-tkr a:hover { color: var(--accent); }
@@ -304,6 +305,8 @@ a { color: var(--accent); text-decoration: none; }
 .td-bind  { text-align: center; font-weight: 700; color: var(--amber); }
 .mut      { color: var(--text-mut); }
 .gap      { color: var(--red); }
+.up-good  { color: var(--green); font-weight: 700; }
+.up-bad   { color: var(--red); font-weight: 700; }
 
 /* F/V/C cell: a mini inline bar + the value */
 .td-layer { min-width: 74px; }
@@ -342,6 +345,10 @@ a { color: var(--accent); text-decoration: none; }
   font-size: 12px; color: var(--text-mut); line-height: 1.6;
 }
 .foot-note { max-width: 720px; }
+
+.valuation-wrap { max-height: calc(100vh - 185px); }
+.valuation-table { min-width: 1160px; }
+.valuation-help { margin-top: 28px; max-width: none; }
 
 /* ---------- About / methodology ---------- */
 .about {

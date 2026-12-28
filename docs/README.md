@@ -5,19 +5,20 @@ allocation (held + watchlist) in one **Stock** table — filterable by wave and 
 "held only" toggle, sortable by clicking any column header. An **About** tab
 documents how the score is built (the reward × safety formula, both variants,
 the F/V/C layers) and carries a glossary of every acronym in the table. The
-**Plot** tab overlays price history and the **Conviction** tab overlays
-historical conviction scores. No build step, no dependencies — just static
-files.
+**Plot** tab overlays price history, the **Conviction** tab overlays historical
+conviction scores, and the **Valuation** tab compares formula fair values with
+manual AlphaSpread references. No build step, no dependencies — just static files.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Page shell (nav, hero, stat bar, table container, Plot/Conviction/About tabs) |
+| `index.html` | Page shell (nav, hero, stat bar, table container, Plot/Conviction/Valuation/About tabs) |
 | `style.css` | Dark theme, data table, badges, inline F/V/C bars |
-| `app.js` | Loads `conviction.json`, renders + filters + sorts the table; draws the Plot and Conviction tabs; also holds the About-tab glossary |
+| `app.js` | Loads `conviction.json` and `valuation.json`, renders + filters + sorts the tables; draws the Plot and Conviction tabs; also holds the About-tab glossary |
 | `conviction.json` | **Generated data** — one record per scored name |
 | `conviction_history.json` | **Generated data** — conviction score history from dated fundamentals snapshots |
+| `valuation.json` | **Generated data** — Relative Value, DCF Value, and manual AlphaSpread comparison rows |
 | `plot_history.json` | **Generated data** — weekly price history for the Plot tab |
 | `buy_zones.json` | **Generated data** — buy zone (accumulation band) per held single stock |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -62,12 +63,26 @@ If you ever need to regenerate locally (e.g. testing before a push):
 ```bash
 PORTFOLIO_USE=ai python3 scoring/score_holdings.py --json docs/conviction.json
 PORTFOLIO_USE=ai python3 scoring/export_conviction_history.py
-git add docs/conviction.json docs/conviction_history.json
+PORTFOLIO_USE=ai python3 scoring/export_valuation.py
+git add docs/conviction.json docs/conviction_history.json docs/valuation.json
 git commit -m "Refresh conviction data" && git push
 ```
 
 The export reuses the exact same scoring loop as the CLI table, so the web
 numbers always match `--by-strategy --watchlist`.
+
+### Updating manual AlphaSpread values (Valuation tab)
+
+Manual AlphaSpread references live in `scoring/alphaspread_manual.csv`. Each row
+has a ticker, update date, observed AlphaSpread chart price, intrinsic value,
+and note. The valuation formulas do not use these manual values; they are shown
+as an external benchmark only. After editing the CSV, regenerate:
+
+```bash
+PORTFOLIO_USE=ai python3 scoring/export_valuation.py
+git add scoring/alphaspread_manual.csv docs/valuation.json
+git commit -m "Refresh AlphaSpread valuation references" && git push
+```
 
 ### Refreshing buy zones (Plot tab)
 
