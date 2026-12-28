@@ -1878,7 +1878,7 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
         or (quality10 >= 6.5 and fwd_eps >= 40.0)
     )
     if ext > 50.0:
-        return "EXTENDED WATCH" if strong_rerating else "WATCH"
+        return "EXTENDED WATCH"
     if (growth10 >= 6.0 or fwd_rev >= 30.0
             or (quality10 >= 6.5 and fwd_eps >= 40.0)):
         return "BREAKOUT WATCH"

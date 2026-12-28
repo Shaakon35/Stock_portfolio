@@ -40,7 +40,7 @@ const GLOSSARY_CONV = [
   ["GAP", "Coverage < 75% — the score rests on thin data and should be trusted less."],
   ["PEAK?", "A cyclical whose low PEG is fake-cheap on peak-cycle earnings while the chart is extended (the memory/storage trap). Cuts cycle CONV ×0.85."],
   ["MARG?", "An early-cycle name whose net margin is compressing — the cycle tag and the margin data disagree (thesis unwinding or a stale tag). Annotation only; treat its VAL with caution."],
-  ["BREAKOUT WATCH", "A flag, not a CONV boost: high-gross, FCF-positive cycle/software names whose score is suppressed mostly because the stock is rerating. BREAKOUT means actionable-but-extended (30–50% above 200DMA); EXTENDED means it already broke out too far (>50%) and needs a reset/pullback; WATCH means improving quality but not enough acceleration yet."],
+  ["BREAKOUT WATCH", "A flag, not a CONV boost: high-gross, FCF-positive cycle/software names whose score is suppressed mostly because the stock is rerating. BREAKOUT means actionable-but-extended (30–50% above 200DMA); EXTENDED means it already broke out too far (>50%) and needs a reset/pullback; WATCH means improving quality with less extension."],
   ["IMP", "Impaired thesis — a curated flag for names where a structural competitive or regulatory event likely makes the forward-growth inputs stale. The grade is forced to IMPAIRED and CONV is haircutted."],
   ["STALE", "Obsolete ticker — a renamed/acquired/merged row that is no longer directly buyable. It is pushed down and commented, but it is not counted as an impaired business thesis."],
   ["Held only", "Filter toggle: show just the names with a live position (Book % > 0), hiding watch-only candidates."],
