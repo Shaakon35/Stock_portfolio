@@ -1919,6 +1919,48 @@ def _price_return_pct(ticker, weeks, as_of=None):
         return None
 
 
+def _price_position_pct(ticker, weeks=52, as_of=None):
+    """Return (above_low%, below_high%) over a weekly close window."""
+    hist = _plot_history().get(ticker)
+    if not isinstance(hist, dict):
+        return None, None
+    dates = hist.get("t") or []
+    closes = hist.get("c") or []
+    if len(dates) != len(closes) or len(closes) < 2:
+        return None, None
+    try:
+        parsed = [_dt.date.fromisoformat(d) for d in dates]
+    except (TypeError, ValueError):
+        return None, None
+    if as_of is None:
+        end_i = len(parsed) - 1
+    else:
+        end_i = None
+        for i, d in enumerate(parsed):
+            if d <= as_of:
+                end_i = i
+            else:
+                break
+        if end_i is None:
+            return None, None
+    cutoff = parsed[end_i] - _dt.timedelta(days=weeks * 7 + 3)
+    vals = []
+    for d, close in zip(parsed[:end_i + 1], closes[:end_i + 1]):
+        if d >= cutoff and close not in (None, 0):
+            try:
+                vals.append(float(close))
+            except (TypeError, ValueError):
+                pass
+    if len(vals) < 20:
+        return None, None
+    last = vals[-1]
+    lo = min(vals)
+    hi = max(vals)
+    if lo <= 0 or hi <= 0:
+        return None, None
+    return (last / lo - 1.0) * 100.0, (last / hi - 1.0) * 100.0
+
+
 def _csv_snapshot_date(csv_path):
     """Parse the YYYY-MM-DD part from fundamentals_YYYY-MM-DD.csv."""
     stem = Path(csv_path).stem
@@ -1933,12 +1975,13 @@ def _csv_snapshot_date(csv_path):
 
 def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10,
                          as_of=None):
-    """Return EARLY / BREAKOUT / EXTENDED WATCH for rerating candidates.
+    """Return BASE / EARLY / BREAKOUT / EXTENDED WATCH for rerating candidates.
 
     This is deliberately a FLAG, not a conviction boost. CONV keeps doing entry
     discipline; this label catches high-gross, FCF-positive software/AI names
     whose score is suppressed mainly because the chart is rerating.
 
+    BASE = software/platform-like economics with the chart still depressed.
     EARLY = ingredients are present and the chart is starting to move.
     BREAKOUT = confirmed rerating, but not yet a mature one-year chase.
     EXTENDED = too far above the 200DMA or already up sharply over 1Y/6M/3M, so
@@ -1948,18 +1991,20 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10,
     if (thesis_impaired(ticker) or stale_ticker(ticker)
             or info.get("strategy") != "cycle"):
         return ""
-    if grade not in ("MOMENTUM", "AVOID"):
+    if grade not in ("PRIME", "MOMENTUM", "QUALITY", "AVOID"):
         return ""
     if f.get("fcf_positive") != 1:
         return ""
     if (f.get("gross_margin") or 0.0) < 55.0:
         return ""
     ext = f.get("pct_above_200dma")
-    if ext is None or ext < 10.0:
+    if ext is None:
         return ""
 
     fwd_rev = f.get("fwd_rev_growth") or 0.0
     fwd_eps = f.get("fwd_eps_growth") or 0.0
+    ps = f.get("ps_ratio")
+    net_margin = f.get("net_margin")
     strong_rerating = (
         growth10 >= 6.0 or fwd_rev >= 30.0
         or (quality10 >= 6.5 and fwd_eps >= 40.0)
@@ -1971,16 +2016,40 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10,
     ret_1y = _price_return_pct(ticker, 52, as_of=as_of)
     ret_6m = _price_return_pct(ticker, 26, as_of=as_of)
     ret_3m = _price_return_pct(ticker, 13, as_of=as_of)
+    above_low, below_high = _price_position_pct(ticker, 52, as_of=as_of)
     mature_move = (
         (ret_1y is not None and ret_1y >= 80.0)
         or (ret_6m is not None and ret_6m >= 100.0)
         or (ret_3m is not None and ret_3m >= 60.0)
     )
+    not_already_mature = (
+        (ret_1y is None or ret_1y <= 60.0)
+        and (ret_6m is None or ret_6m <= 70.0)
+        and (ret_3m is None or ret_3m <= 35.0)
+    )
+    still_basing = (
+        -55.0 <= ext <= 20.0
+        and (below_high is None or below_high <= -15.0 or ext <= 5.0)
+        and (above_low is None or above_low <= 90.0 or below_high <= -25.0)
+    )
+    platform_economics = (
+        (f.get("gross_margin") or 0.0) >= 65.0
+        and ps is not None and 4.5 <= ps <= 15.0
+        and net_margin is not None and net_margin <= 35.0
+        and fwd_rev >= 15.0
+        and layers["FUND"] >= 5.2
+    )
+    if (platform_economics and still_basing and not_already_mature
+            and (strong_rerating or fwd_eps >= 20.0
+                 or growth10 >= 3.5 or layers["FUND"] >= 7.0)):
+        return "BASE SETUP WATCH"
     if ext > 50.0 or mature_move:
         return "EXTENDED WATCH"
+    if grade not in ("MOMENTUM", "AVOID"):
+        return ""
     if ext >= 30.0 and strong_rerating:
         return "BREAKOUT WATCH"
-    if ext < 30.0 and strong_rerating:
+    if 10.0 <= ext < 30.0 and strong_rerating:
         return "EARLY BREAKOUT WATCH"
     return ""
 

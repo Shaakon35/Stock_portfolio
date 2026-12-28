@@ -40,7 +40,8 @@ const GLOSSARY_CONV = [
   ["GAP", "Coverage < 75% — the score rests on thin data and should be trusted less."],
   ["PEAK?", "A cyclical whose low PEG is fake-cheap on peak-cycle earnings while the chart is extended (the memory/storage trap). Cuts cycle CONV ×0.85."],
   ["MARG?", "An early-cycle name whose net margin is compressing — the cycle tag and the margin data disagree (thesis unwinding or a stale tag). Annotation only; treat its VAL with caution."],
-  ["EARLY BREAKOUT WATCH", "A flag, not a CONV boost: high-gross, FCF-positive cycle/software names with strong rerating ingredients, positive cash flow, and only early chart extension (10–30% above 200DMA)."],
+  ["BASE SETUP WATCH", "Pre-breakout setup flag: high-gross, FCF-positive platform/software-like names with forward revenue growth, reasonable P/S, and a depressed or basing chart. This is the bucket for names that have not yet surged."],
+  ["EARLY BREAKOUT WATCH", "Starting-to-move flag: the setup is no longer at the bottom, but chart extension is still only early (10–30% above 200DMA)."],
   ["BREAKOUT WATCH", "Confirmed rerating candidate: the same quality/growth setup, now 30–50% above 200DMA, but not yet a mature one-year chase."],
   ["EXTENDED WATCH", "Post-breakout / chase-risk bucket: already >50% above 200DMA, or already up roughly 80%+ over one year / 100%+ over six months / 60%+ over three months. Wait for reset, pullback, or a major estimate upgrade."],
   ["IMP", "Impaired thesis — a curated flag for names where a structural competitive or regulatory event likely makes the forward-growth inputs stale. The grade is forced to IMPAIRED and CONV is haircutted."],
@@ -295,6 +296,7 @@ function buildStats() {
   const book = held.reduce((s, r) => s + r.book_pct, 0);
   const impaired = state.data.filter(r => r.impaired);
   const stale = state.data.filter(r => r.stale);
+  const base = state.data.filter(r => r.breakout_watch === "BASE SETUP WATCH");
   const early = state.data.filter(r => r.breakout_watch === "EARLY BREAKOUT WATCH");
   const breakout = state.data.filter(r => r.breakout_watch === "BREAKOUT WATCH");
   const extended = state.data.filter(r => r.breakout_watch === "EXTENDED WATCH");
@@ -302,6 +304,7 @@ function buildStats() {
     ["Held names", held.length],
     ["Avg conviction", avg.toFixed(2)],
     ["Top", top.ticker ? `${top.ticker} ${top.conv.toFixed(2)}` : "—"],
+    ["Base setup", base.length],
     ["Early BO", early.length],
     ["Breakout", breakout.length],
     ["Extended", extended.length],
@@ -503,6 +506,7 @@ function row(r) {
   const flags = [
     r.peak ? `<span class="badge b-amber">PEAK</span>` : "",
     r.marg ? `<span class="badge b-amber">MARG</span>` : "",
+    r.breakout_watch === "BASE SETUP WATCH" ? `<span class="badge b-blue" title="Base setup watch: pre-breakout candidate with platform economics and a depressed chart">BASE</span>` : "",
     r.breakout_watch === "EARLY BREAKOUT WATCH" ? `<span class="badge b-blue" title="Early breakout watch: strong setup, starting to move but not mature yet">EARLY BO</span>` : "",
     r.breakout_watch === "BREAKOUT WATCH" ? `<span class="badge b-green" title="Breakout watch: rerating candidate; CONV stays entry-disciplined">BREAKOUT</span>` : "",
     r.breakout_watch === "EXTENDED WATCH" ? `<span class="badge b-amber" title="Extended watch: already broke out too far; wait for reset or pullback">EXTENDED</span>` : "",
