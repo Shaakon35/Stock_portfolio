@@ -1848,15 +1848,102 @@ def stale_adjust(conv, ticker):
     return conv * _CONV_IMPAIRMENT_HAIRCUT if stale_ticker(ticker) else conv
 
 
-def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
-    """Return WATCH / BREAKOUT WATCH / EXTENDED WATCH for rerating candidates.
+_PLOT_HISTORY_CACHE = None
+
+
+def _plot_history():
+    """Return committed weekly price history, or {} when absent.
+
+    The breakout label is still deterministic: it reads the checked-in
+    docs/plot_history.json instead of hitting live market data.
+    """
+    global _PLOT_HISTORY_CACHE
+    if _PLOT_HISTORY_CACHE is not None:
+        return _PLOT_HISTORY_CACHE
+    path = ROOT / "docs" / "plot_history.json"
+    try:
+        payload = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        _PLOT_HISTORY_CACHE = {}
+        return _PLOT_HISTORY_CACHE
+    _PLOT_HISTORY_CACHE = payload.get("history", {})
+    return _PLOT_HISTORY_CACHE
+
+
+def _price_return_pct(ticker, weeks, as_of=None):
+    """Return weekly close return over `weeks`, ending at or before `as_of`.
+
+    Uses the nearest older weekly close for both endpoints. Returns None when
+    the history is missing or too short.
+    """
+    hist = _plot_history().get(ticker)
+    if not isinstance(hist, dict):
+        return None
+    dates = hist.get("t") or []
+    closes = hist.get("c") or []
+    if len(dates) != len(closes) or len(closes) < 2:
+        return None
+    try:
+        parsed = [_dt.date.fromisoformat(d) for d in dates]
+    except (TypeError, ValueError):
+        return None
+    if as_of is None:
+        end_i = len(parsed) - 1
+    else:
+        end_i = None
+        for i, d in enumerate(parsed):
+            if d <= as_of:
+                end_i = i
+            else:
+                break
+        if end_i is None:
+            return None
+    end_close = closes[end_i]
+    if end_close in (None, 0):
+        return None
+    cutoff = parsed[end_i] - _dt.timedelta(days=weeks * 7 + 3)
+    start_i = None
+    for i, d in enumerate(parsed[:end_i + 1]):
+        if d <= cutoff:
+            start_i = i
+        else:
+            break
+    if start_i is None:
+        return None
+    start_close = closes[start_i]
+    if start_close in (None, 0):
+        return None
+    try:
+        return (float(end_close) / float(start_close) - 1.0) * 100.0
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def _csv_snapshot_date(csv_path):
+    """Parse the YYYY-MM-DD part from fundamentals_YYYY-MM-DD.csv."""
+    stem = Path(csv_path).stem
+    prefix = "fundamentals_"
+    if not stem.startswith(prefix):
+        return None
+    try:
+        return _dt.date.fromisoformat(stem[len(prefix):])
+    except ValueError:
+        return None
+
+
+def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10,
+                         as_of=None):
+    """Return EARLY / BREAKOUT / EXTENDED WATCH for rerating candidates.
 
     This is deliberately a FLAG, not a conviction boost. CONV keeps doing entry
     discipline; this label catches high-gross, FCF-positive software/AI names
-    whose score is suppressed mainly because the chart is rerating. A move >50%
-    above the 200DMA is already too extended for "breakout watch"; it becomes
-    EXTENDED WATCH so the dashboard says "wait for reset / pullback" instead of
-    implying a fresh entry.
+    whose score is suppressed mainly because the chart is rerating.
+
+    EARLY = ingredients are present and the chart is starting to move.
+    BREAKOUT = confirmed rerating, but not yet a mature one-year chase.
+    EXTENDED = too far above the 200DMA or already up sharply over 1Y/6M/3M, so
+    the dashboard says "wait for reset / pullback" instead of implying a fresh
+    entry.
     """
     if (thesis_impaired(ticker) or stale_ticker(ticker)
             or info.get("strategy") != "cycle"):
@@ -1868,7 +1955,7 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
     if (f.get("gross_margin") or 0.0) < 55.0:
         return ""
     ext = f.get("pct_above_200dma")
-    if ext is None or ext < 30.0:
+    if ext is None or ext < 10.0:
         return ""
 
     fwd_rev = f.get("fwd_rev_growth") or 0.0
@@ -1877,13 +1964,24 @@ def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
         growth10 >= 6.0 or fwd_rev >= 30.0
         or (quality10 >= 6.5 and fwd_eps >= 40.0)
     )
-    if ext > 50.0:
+    improving_watch = layers["FUND"] >= 5.8 or quality10 >= 6.0
+    if not (strong_rerating or improving_watch):
+        return ""
+
+    ret_1y = _price_return_pct(ticker, 52, as_of=as_of)
+    ret_6m = _price_return_pct(ticker, 26, as_of=as_of)
+    ret_3m = _price_return_pct(ticker, 13, as_of=as_of)
+    mature_move = (
+        (ret_1y is not None and ret_1y >= 80.0)
+        or (ret_6m is not None and ret_6m >= 100.0)
+        or (ret_3m is not None and ret_3m >= 60.0)
+    )
+    if ext > 50.0 or mature_move:
         return "EXTENDED WATCH"
-    if (growth10 >= 6.0 or fwd_rev >= 30.0
-            or (quality10 >= 6.5 and fwd_eps >= 40.0)):
+    if ext >= 30.0 and strong_rerating:
         return "BREAKOUT WATCH"
-    if layers["FUND"] >= 5.2 or quality10 >= 6.0:
-        return "WATCH"
+    if ext < 30.0 and strong_rerating:
+        return "EARLY BREAKOUT WATCH"
     return ""
 
 
@@ -2842,6 +2940,7 @@ def build_results(csv_path):
               f"tag (defaulting to 'Mid'): {', '.join(_untagged)}",
               file=sys.stderr)
     results = []
+    as_of = _csv_snapshot_date(csv_path)
     for t, info in port.items():
         if t == "SMHV.SW":
             continue  # fixed windfall, excluded per owner instruction
@@ -2865,7 +2964,8 @@ def build_results(csv_path):
         conv_unified = conv_dca if info.get("strategy") == "dca" else conv
         grade, _prim, _rich = strategy_grade(
             {**info, "quad": quadrant(eight, g10), "growth10": g10}, f)
-        breakout = breakout_watch_label(t, f, info, grade, g10, layers, q10)
+        breakout = breakout_watch_label(t, f, info, grade, g10, layers, q10,
+                                        as_of=as_of)
         results.append({**info, "eight": eight, "growth10": g10,
                         "quad": quadrant(eight, g10), "eps_f": eps_f,
                         "has_data": t in fund, "coverage": cov,
