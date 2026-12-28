@@ -60,7 +60,12 @@ def _latest_prices(path):
 
 
 def _manual_alpha(path):
-    """Optional manual AlphaSpread reference values keyed by ticker."""
+    """Optional manual AlphaSpread reference values keyed by ticker.
+
+    If multiple screenshots exist for the same ticker, keep the newest dated
+    row so older historical screenshots stay auditable without replacing the
+    current dashboard reference.
+    """
     p = Path(path)
     if not p.exists():
         return {}
@@ -70,12 +75,16 @@ def _manual_alpha(path):
             t = (row.get("ticker") or "").strip().upper()
             if not t:
                 continue
-            out[t] = {
+            row_out = {
                 "asof_date": (row.get("asof_date") or "").strip() or None,
                 "price": _num(row.get("price")),
                 "value": _num(row.get("alpha_spread_value")),
                 "note": (row.get("note") or "").strip(),
             }
+            prev = out.get(t)
+            if prev and (prev.get("asof_date") or "") > (row_out.get("asof_date") or ""):
+                continue
+            out[t] = row_out
     return out
 
 
@@ -87,8 +96,8 @@ def _conviction_records(path):
 def relative_fair_value(price, f, strategy=None):
     """Formula model 1: quality-adjusted fair P/S.
 
-    Answers: what price would this deserve if its sales multiple matched its
-    growth, margins, and business-model quality?
+    Answers: what price could the stock deserve today if its sales multiple
+    matched its current growth, margins, and business-model quality?
     """
     ps = f.get("ps_ratio")
     rev = f.get("fwd_rev_growth")
@@ -117,7 +126,7 @@ def relative_fair_value(price, f, strategy=None):
 def dcf_fair_value(price, f):
     """Formula model 2: simplified 5-year DCF + terminal sales multiple.
 
-    Answers: what could this be worth if today's forecast growth fades and
+    Answers: what is the business worth today if future growth fades and
     normalized free-cash-flow economics hold?
     """
     mcap = f.get("mktcap_b")
@@ -239,8 +248,8 @@ def export_valuation(conviction_path=_DEFAULT_CONV, out_path=_DEFAULT_OUT,
         "count": len(records),
         "manual_alpha_count": sum(1 for r in records if r.get("alpha_spread_value") is not None),
         "models": {
-            "relative_value": "Quality-adjusted fair P/S model",
-            "dcf_value": "Simplified 5-year DCF plus terminal sales multiple",
+            "relative_value": "Today fair value from a quality-adjusted fair P/S model",
+            "dcf_value": "Today fair value from a simplified 5-year DCF plus terminal sales multiple",
             "alpha_spread_value": "Manual external AlphaSpread screenshot/input",
         },
         "records": records,

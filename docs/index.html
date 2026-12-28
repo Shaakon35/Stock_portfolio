@@ -208,10 +208,11 @@
         <h1>Formula fair values against conviction</h1>
         <p class="hero-lede">
           Two deterministic fair-value formulas read the committed fundamentals
-          snapshot. <strong>Relative Value</strong> asks what multiple the stock
-          deserves; <strong>DCF Value</strong> asks what the business could be
-          worth if forecast growth fades into normalized cash generation.
-          AlphaSpread is a manual dated reference, not a formula input.
+          snapshot. Both are <strong>today</strong> fair values, not one-year
+          targets. <strong>Relative Value</strong> is the near-term multiple
+          check; <strong>DCF Value</strong> is the discounted value today of
+          future cash-flow assumptions. AlphaSpread is a manual dated reference,
+          not a formula input.
         </p>
       </section>
 
@@ -238,20 +239,21 @@
           <div class="about-card">
             <div class="ac-tag ac-v">Relative Value</div>
             <p class="ac-desc">
-              Formula-based, conservative multiple model. It estimates a fair
-              P/S multiple from forward revenue growth, EPS leverage, gross
-              margin, and net margin, then converts that multiple into a price.
+              Formula-based, conservative multiple model. It estimates what the
+              stock could deserve <strong>today</strong> if the market valued
+              its current growth, margins, and business quality at a fair P/S
+              multiple.
             </p>
-            <p class="ac-desc"><strong>Question answered:</strong> is the stock cheap or rich versus the quality and growth it already shows?</p>
+            <p class="ac-desc"><strong>Question answered:</strong> is the stock cheap or rich today versus the quality and growth it already shows?</p>
           </div>
           <div class="about-card">
             <div class="ac-tag ac-f">DCF Value</div>
             <p class="ac-desc">
-              Formula-based simplified DCF. It infers revenue from market cap
-              and P/S, grows it for five years while fading growth, estimates
-              normalized FCF margin, and adds a discounted terminal value.
+              Formula-based simplified DCF. It is also a <strong>today</strong>
+              value: future revenue, normalized FCF margin, and terminal value
+              are forecast, then discounted back to now.
             </p>
-            <p class="ac-desc"><strong>Question answered:</strong> what could the business be worth if growth and margin assumptions hold?</p>
+            <p class="ac-desc"><strong>Question answered:</strong> what is the business worth today if the long-term growth and margin assumptions are right?</p>
           </div>
           <div class="about-card">
             <div class="ac-tag ac-c">AlphaSpread</div>
@@ -265,10 +267,11 @@
         </div>
         <p class="about-p about-foot-note">
           CONV answers a different question: <strong>is this worth owning now on
-          a risk-adjusted basis?</strong> A high valuation upside with a low CONV
-          means the stock looks cheap but the total setup still has a weak leg.
-          A high CONV with limited upside means the business is strong, but the
-          entry may already be fair.
+          a risk-adjusted basis?</strong> For one-year gain optimization, read
+          Relative Value as the nearer-term rerating gap and DCF Value as a
+          longer-term anchor whose gap may only partially close in a year. A
+          high valuation upside with a low CONV means the stock looks cheap but
+          the total setup still has a weak leg.
         </p>
       </section>
 

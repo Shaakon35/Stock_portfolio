@@ -23,6 +23,11 @@ manual AlphaSpread references. No build step, no dependencies — just static fi
 | `buy_zones.json` | **Generated data** — buy zone (accumulation band) per held single stock |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
+The Valuation tab's **Relative Value** and **DCF Value** are both fair values
+expressed for today. Relative Value is a current multiple check; DCF Value is
+the discounted value today of future cash-flow assumptions, not a one-year price
+target.
+
 ## Refreshing the data
 
 `conviction.json` is produced by the scorer. There are two automated paths and

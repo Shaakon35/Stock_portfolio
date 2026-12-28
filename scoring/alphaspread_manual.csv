@@ -1,7 +1,30 @@
 ticker,asof_date,price,alpha_spread_value,note
+ABBN.SW,2026-10-13,79.74,50.58,User AlphaSpread screenshot
+ADI,2026-10-13,405.295,419.78,User AlphaSpread screenshot
+AJG,2026-10-13,233.735,181.91,User AlphaSpread screenshot
+ALAB,2026-10-13,312.02,202.50,User AlphaSpread screenshot
+ALNY,2026-10-13,226.01,318.11,User AlphaSpread screenshot
+ANET,2026-12-18,226.20,128.93,User AlphaSpread screenshot
+CCJ,2026-12-28,67.80,54.00,User AlphaSpread manual input
+CRDO,2026-12-21,100.83,189.88,User AlphaSpread screenshot
+IONQ,2026-12-21,36.23,7.09,User AlphaSpread screenshot
+JAZZ,2026-10-28,204.59,220.40,User AlphaSpread screenshot
+MSFT,2026-12-24,466.63,479.61,User AlphaSpread screenshot
+MU,2026-12-24,760.19,486.49,User AlphaSpread screenshot
+NBIX,2026-08-11,162.63,187.0141,User AlphaSpread screenshot
+NU,2026-12-21,12.87,20.64,User AlphaSpread screenshot
+NOW,2026-07-21,102.06,131.438,User AlphaSpread screenshot
 NVDA,2026-12-24,141.83,224.48,User AlphaSpread screenshot
+NVDA,2026-07-21,207.29,191.737,User AlphaSpread screenshot
+ORCL,2026-07-21,127.05,236.319,User AlphaSpread screenshot
+PEGA,2026-07-21,30.94,52.145,User AlphaSpread screenshot
+PODD,2026-08-11,144.65,318.141,User AlphaSpread screenshot
 RDDT,2026-12-21,113.44,161.45,User AlphaSpread screenshot
+TLN,2026-12-21,422.12,535.10,User AlphaSpread screenshot
+TSM,2026-12-24,345.67,231.66,User AlphaSpread screenshot
 UBER,2026-12-24,61.67,90.44,User AlphaSpread screenshot
+VU.PA,2026-07-22,126.90,192.56,User AlphaSpread screenshot
+WDAY,2026-07-21,141.17,258.4643,User AlphaSpread screenshot
 AMZN,2026-12-24,274.21,245.07,User AlphaSpread screenshot
 APP,2026-12-21,496.16,600.40,User AlphaSpread screenshot
 GOOGL,2026-12-24,292.91,259.77,User AlphaSpread screenshot
