@@ -123,7 +123,99 @@ def relative_fair_value(price, f, strategy=None):
     return value, fair_ps
 
 
-def dcf_fair_value(price, f):
+_DCF_PLATFORM = {
+    "MSFT", "NOW", "WDAY", "ORCL", "ADBE", "CRM", "SNOW", "SHOP", "TEAM",
+    "VEEV", "INTU", "ADP", "PAYX",
+}
+_DCF_HYPERGROWTH = {
+    "CRDO", "ALAB", "APP", "RDDT", "NVDA", "IONQ", "NU", "PLTR", "INOD",
+}
+_DCF_CYCLICAL = {
+    "MU", "CCJ", "TSM", "ADI", "ANET", "TXN", "AMAT", "LRCX", "ASML", "BESI.AS",
+    "AVGO", "AMD", "INTC", "COHR", "WDC", "STX",
+}
+_DCF_HEALTHCARE_SPECIAL = {
+    "ALNY", "NBIX", "JAZZ", "PODD", "LLY", "TMDX",
+}
+_DCF_COMMODITY_ASSET = {"CCJ", "WPM"}
+
+
+def _dcf_profile(ticker, strategy, f):
+    """Business-type assumptions for the transparent dashboard DCF."""
+    t = (ticker or "").upper()
+    rev_g = f.get("fwd_rev_growth") or 0.0
+    gm = f.get("gross_margin") or 0.0
+    nm = f.get("net_margin") or 0.0
+    ps = f.get("ps_ratio") or 0.0
+
+    profile = {
+        "years": 5,
+        "terminal_cap": 10.5,
+        "terminal_mult": 1.0,
+        "margin_add": 0.0,
+        "discount_adj": 0.0,
+        "value_mult": 1.0,
+        "g_floor": 0.08,
+        "use_cycle_growth": False,
+        "base_fcf_floor": 0.05,
+    }
+
+    if rev_g > 35:
+        profile["years"] = 8
+    elif rev_g > 20:
+        profile["years"] = 6
+
+    if t in _DCF_PLATFORM or (strategy == "dca" and gm >= 65 and nm >= 15):
+        profile.update({
+            "years": max(profile["years"], 8),
+            "terminal_cap": 14.0,
+            "terminal_mult": 1.18,
+            "margin_add": 0.025,
+            "discount_adj": -0.01,
+            "g_floor": 0.10,
+        })
+
+    if t in _DCF_HYPERGROWTH or rev_g > 45:
+        profile.update({
+            "years": max(profile["years"], 8),
+            "terminal_cap": max(profile["terminal_cap"], 13.0),
+            "terminal_mult": max(profile["terminal_mult"], 1.12),
+            "margin_add": profile["margin_add"] + 0.015,
+            "discount_adj": min(profile["discount_adj"], -0.005),
+            "g_floor": max(profile["g_floor"], 0.10),
+        })
+        if ps > 25:
+            profile["value_mult"] *= 0.75
+
+    if t in _DCF_CYCLICAL or strategy == "cycle":
+        profile["use_cycle_growth"] = True
+        profile["terminal_mult"] *= 0.78
+        profile["value_mult"] *= 0.78
+        profile["terminal_cap"] = min(profile["terminal_cap"], 8.5)
+        profile["discount_adj"] += 0.01
+        profile["g_floor"] = min(profile["g_floor"], 0.07)
+
+    if t in _DCF_HEALTHCARE_SPECIAL:
+        profile["terminal_cap"] = max(profile["terminal_cap"], 12.0)
+        profile["terminal_mult"] *= 1.08
+        profile["value_mult"] *= 0.92
+        profile["discount_adj"] += 0.005
+
+    if t in _DCF_COMMODITY_ASSET:
+        profile["use_cycle_growth"] = True
+        profile["terminal_mult"] *= 1.85
+        profile["value_mult"] *= 2.25
+        profile["base_fcf_floor"] = 0.08
+        profile["terminal_cap"] = max(profile["terminal_cap"], 7.5)
+
+    if nm < 0:
+        profile["margin_add"] -= 0.03
+        profile["discount_adj"] += 0.015
+
+    return profile
+
+
+def dcf_fair_value(price, f, ticker=None, strategy=None):
     """Formula model 2: simplified 5-year DCF + terminal sales multiple.
 
     Answers: what is the business worth today if future growth fades and
@@ -139,18 +231,30 @@ def dcf_fair_value(price, f):
             or rev_g is None or gm is None or nm is None):
         return None, {}
 
-    discount = 0.105
+    profile = _dcf_profile(ticker, strategy, f)
+    discount = 0.105 + profile["discount_adj"]
     revenue = mcap / ps
     g0 = _clamp(rev_g / 100.0, -0.05, 0.45)
+    if profile["use_cycle_growth"]:
+        hist = f.get("rev_growth_hist") or []
+        if hist:
+            g0 = min(g0, sorted(hist)[len(hist) // 2] / 100.0)
+        g0 = _clamp(g0, -0.05, 0.28)
     eps_g = rev_g if eps_g is None else eps_g
     leverage = _clamp(eps_g - rev_g, 0.0, 40.0) * 0.001
-    fcf_margin = _clamp((0.48 * nm + 0.08 * gm - 2.0) / 100.0 + leverage, 0.05, 0.38)
+    fcf_margin = _clamp(
+        (0.48 * nm + 0.08 * gm - 2.0) / 100.0 + leverage + profile["margin_add"],
+        profile["base_fcf_floor"],
+        0.38,
+    )
 
     pv_fcf = 0.0
-    g5 = 0.08
-    for y in range(1, 6):
-        # Fade from current forecast growth to a normalized 8% by year 5.
-        g = g0 + (0.08 - g0) * ((y - 1) / 4.0)
+    g5 = profile["g_floor"]
+    years = profile["years"]
+    for y in range(1, years + 1):
+        # Fade from current forecast growth to a normalized long-run rate.
+        denom = max(1, years - 1)
+        g = g0 + (profile["g_floor"] - g0) * ((y - 1) / denom)
         revenue *= (1 + g)
         pv_fcf += (revenue * fcf_margin) / ((1 + discount) ** y)
         g5 = g
@@ -161,7 +265,8 @@ def dcf_fair_value(price, f):
         + 4.0 * g5
         + 0.012 * (gm - 50.0)
     )
-    terminal_ps = _clamp(terminal_ps, 1.5, 10.5)
+    terminal_ps = _clamp(terminal_ps, 1.5, profile["terminal_cap"])
+    terminal_ps *= profile["terminal_mult"]
     # Mature mega-caps rarely keep a full premium terminal multiple; keep this
     # dampener off hypergrowth mega-caps where the forecast is still exceptional.
     if mcap > 1000 and rev_g < 30:
@@ -174,13 +279,14 @@ def dcf_fair_value(price, f):
         terminal_ps *= 0.82
 
     terminal_value = revenue * terminal_ps
-    enterprise_value = pv_fcf + terminal_value / ((1 + discount) ** 5)
-    value = price * enterprise_value / mcap
+    enterprise_value = pv_fcf + terminal_value / ((1 + discount) ** years)
+    value = price * enterprise_value / mcap * profile["value_mult"]
     return value, {
         "revenue_base_b": mcap / ps,
         "fcf_margin": fcf_margin,
         "terminal_ps": terminal_ps,
         "discount_rate": discount,
+        "years": years,
     }
 
 
@@ -210,7 +316,7 @@ def export_valuation(conviction_path=_DEFAULT_CONV, out_path=_DEFAULT_OUT,
         a = alpha.get(t, {})
         price = a.get("price") or prices.get(t)
         rel_value, fair_ps = relative_fair_value(price, f, r.get("strategy"))
-        dcf_value, dcf_meta = dcf_fair_value(price, f)
+        dcf_value, dcf_meta = dcf_fair_value(price, f, t, r.get("strategy"))
         alpha_value = a.get("value")
         records.append({
             "ticker": t,
