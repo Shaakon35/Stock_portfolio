@@ -1848,6 +1848,36 @@ def stale_adjust(conv, ticker):
     return conv * _CONV_IMPAIRMENT_HAIRCUT if stale_ticker(ticker) else conv
 
 
+def breakout_watch_label(ticker, f, info, grade, growth10, layers, quality10):
+    """Return WATCH / BREAKOUT WATCH for momentum-rerating candidates.
+
+    This is deliberately a FLAG, not a conviction boost. CONV keeps doing entry
+    discipline; this label catches high-gross, FCF-positive software/AI names
+    whose score is suppressed mainly because the chart already rerated.
+    """
+    if (thesis_impaired(ticker) or stale_ticker(ticker)
+            or info.get("strategy") != "cycle"):
+        return ""
+    if grade not in ("MOMENTUM", "AVOID"):
+        return ""
+    if f.get("fcf_positive") != 1:
+        return ""
+    if (f.get("gross_margin") or 0.0) < 55.0:
+        return ""
+    ext = f.get("pct_above_200dma")
+    if ext is None or ext < 30.0:
+        return ""
+
+    fwd_rev = f.get("fwd_rev_growth") or 0.0
+    fwd_eps = f.get("fwd_eps_growth") or 0.0
+    if (growth10 >= 6.0 or fwd_rev >= 30.0
+            or (quality10 >= 6.5 and fwd_eps >= 40.0)):
+        return "BREAKOUT WATCH"
+    if layers["FUND"] >= 5.2 or quality10 >= 6.0:
+        return "WATCH"
+    return ""
+
+
 def dca_conviction(quality10, layers, binding_val, richness, coverage):
     """Continuous 0..10 conviction rank for a DCA compounder.
 
@@ -2826,6 +2856,7 @@ def build_results(csv_path):
         conv_unified = conv_dca if info.get("strategy") == "dca" else conv
         grade, _prim, _rich = strategy_grade(
             {**info, "quad": quadrant(eight, g10), "growth10": g10}, f)
+        breakout = breakout_watch_label(t, f, info, grade, g10, layers, q10)
         results.append({**info, "eight": eight, "growth10": g10,
                         "quad": quadrant(eight, g10), "eps_f": eps_f,
                         "has_data": t in fund, "coverage": cov,
@@ -2833,6 +2864,7 @@ def build_results(csv_path):
                         "conviction_unified": conv_unified, "grade": grade,
                         "layers": layers, "binding": binding, "peak": peak,
                         "marg": marg, "impaired": impaired, "stale": stale,
+                        "breakout_watch": breakout,
                         "impairment_note": imp_note,
                         "stale_note": stale_tkr_note, "comment": comment})
     results.sort(key=lambda r: -r["conviction_unified"])
@@ -2865,6 +2897,7 @@ def export_json(csv_path, out_path):
             "marg": bool(r["marg"]),
             "impaired": bool(r["impaired"]),
             "stale": bool(r.get("stale")),
+            "breakout_watch": r.get("breakout_watch") or "",
             "impairment_note": r.get("impairment_note") or "",
             "stale_note": r.get("stale_note") or "",
             "comment_date": (r.get("comment") or {}).get("date", ""),

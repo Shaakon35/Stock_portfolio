@@ -40,6 +40,7 @@ const GLOSSARY_CONV = [
   ["GAP", "Coverage < 75% — the score rests on thin data and should be trusted less."],
   ["PEAK?", "A cyclical whose low PEG is fake-cheap on peak-cycle earnings while the chart is extended (the memory/storage trap). Cuts cycle CONV ×0.85."],
   ["MARG?", "An early-cycle name whose net margin is compressing — the cycle tag and the margin data disagree (thesis unwinding or a stale tag). Annotation only; treat its VAL with caution."],
+  ["BREAKOUT WATCH", "A flag, not a CONV boost: high-gross, FCF-positive cycle/software names whose score is suppressed mostly because the stock already rerated. BREAKOUT means stronger growth/reacceleration; WATCH means improving quality but not enough acceleration yet."],
   ["IMP", "Impaired thesis — a curated flag for names where a structural competitive or regulatory event likely makes the forward-growth inputs stale. The grade is forced to IMPAIRED and CONV is haircutted."],
   ["STALE", "Obsolete ticker — a renamed/acquired/merged row that is no longer directly buyable. It is pushed down and commented, but it is not counted as an impaired business thesis."],
   ["Held only", "Filter toggle: show just the names with a live position (Book % > 0), hiding watch-only candidates."],
@@ -292,10 +293,12 @@ function buildStats() {
   const book = held.reduce((s, r) => s + r.book_pct, 0);
   const impaired = state.data.filter(r => r.impaired);
   const stale = state.data.filter(r => r.stale);
+  const breakout = state.data.filter(r => r.breakout_watch === "BREAKOUT WATCH");
   const stats = [
     ["Held names", held.length],
     ["Avg conviction", avg.toFixed(2)],
     ["Top", top.ticker ? `${top.ticker} ${top.conv.toFixed(2)}` : "—"],
+    ["Breakout", breakout.length],
     ["Impaired", impaired.length],
     ["Stale", stale.length],
     ["Book covered", book.toFixed(0) + "%"],
@@ -494,6 +497,8 @@ function row(r) {
   const flags = [
     r.peak ? `<span class="badge b-amber">PEAK</span>` : "",
     r.marg ? `<span class="badge b-amber">MARG</span>` : "",
+    r.breakout_watch === "BREAKOUT WATCH" ? `<span class="badge b-green" title="Breakout watch: rerating candidate; CONV stays entry-disciplined">BREAKOUT</span>` : "",
+    r.breakout_watch === "WATCH" ? `<span class="badge b-blue" title="Watch: improving quality, but acceleration is not strong enough for breakout watch">WATCH</span>` : "",
     r.stale ? `<span class="badge b-amber" title="${r.stale_note || "Stale ticker"}">STALE</span>` : "",
     r.impaired ? `<span class="badge b-red" title="${r.impairment_note || "Impaired thesis"}">IMP</span>` : "",
   ].filter(Boolean).join(" ");
