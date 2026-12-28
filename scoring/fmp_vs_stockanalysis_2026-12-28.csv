@@ -1,0 +1,337 @@
+ticker,field,stockanalysis_value,fmp_value,diff,diff_pct,point_gap,status,note
+ADI,mktcap_b,176.17,173.4353,-2.7347,-1.55,,ok,same concept; profile market cap
+ADI,gross_margin,65.8,,,,,missing,same concept if both TTM
+ADI,net_margin,26.01,,,,,missing,GAAP/proxy differences possible
+ADI,ps_ratio,12.691,,,,,missing,same concept if same market cap/revenue period
+ADI,ttm_rev_growth,37.74,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ADI,peg,0.819,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ADI,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+AJG,mktcap_b,70.79,73.5065,2.7165,3.84,,ok,same concept; profile market cap
+AJG,gross_margin,43.956,,,,,missing,same concept if both TTM
+AJG,net_margin,10.378,,,,,missing,GAAP/proxy differences possible
+AJG,ps_ratio,4.489,,,,,missing,same concept if same market cap/revenue period
+AJG,ttm_rev_growth,19.04,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AJG,peg,1.286,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+AJG,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+ALAB,mktcap_b,53.85,36.1886,-17.6614,-32.8,,gap,same concept; profile market cap
+ALAB,gross_margin,75.129,,,,,missing,same concept if both TTM
+ALAB,net_margin,26.72,,,,,missing,GAAP/proxy differences possible
+ALAB,ps_ratio,44.803,,,,,missing,same concept if same market cap/revenue period
+ALAB,ttm_rev_growth,115.13,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ALAB,peg,1.054,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ALAB,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+ALNY,mktcap_b,35.61,23.0373,-12.5727,-35.31,,gap,same concept; profile market cap
+ALNY,gross_margin,79.654,,,,,missing,same concept if both TTM
+ALNY,net_margin,12.55,,,,,missing,GAAP/proxy differences possible
+ALNY,ps_ratio,7.412,,,,,missing,same concept if same market cap/revenue period
+ALNY,ttm_rev_growth,65.19,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ALNY,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ALNY,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+AMAT,mktcap_b,309.57,234.1863,-75.3837,-24.35,,watch,same concept; profile market cap
+AMAT,gross_margin,49.398,,,,,missing,same concept if both TTM
+AMAT,net_margin,29.31,,,,,missing,GAAP/proxy differences possible
+AMAT,ps_ratio,10.039,,,,,missing,same concept if same market cap/revenue period
+AMAT,ttm_rev_growth,21.43,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AMAT,peg,0.716,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+AMAT,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+AMD,mktcap_b,703.17,789.0473,85.8773,12.21,,watch,same concept; profile market cap
+AMD,gross_margin,56,53.7151,-2.2849,-4.08,2.2849,ok,same concept if both TTM
+AMD,net_margin,13.37,16.7686,3.3986,25.42,3.3986,watch,GAAP/proxy differences possible
+AMD,ps_ratio,15.476,17.3661,1.8901,12.21,,watch,same concept if same market cap/revenue period
+AMD,ttm_rev_growth,34.34,34.3378,-0.0022,-0.01,0.0022,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AMD,peg,0.408,0.8658,0.4578,112.21,,gap,not exact: forward/source PEG vs FMP provider PEG
+AMD,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+AMZN,mktcap_b,2803.85,2965.0602,161.2102,5.75,,ok,same concept; profile market cap
+AMZN,gross_margin,51.374,51.3737,-0.0003,0,0.0003,ok,same concept if both TTM
+AMZN,net_margin,12.22,16.9011,4.6811,38.31,4.6811,watch,GAAP/proxy differences possible
+AMZN,ps_ratio,3.516,3.7182,0.2022,5.75,,ok,same concept if same market cap/revenue period
+AMZN,ttm_rev_growth,12.38,12.3778,-0.0022,-0.02,0.0022,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AMZN,peg,1.119,0.2759,-0.8431,-75.34,,gap,not exact: forward/source PEG vs FMP provider PEG
+AMZN,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+ANET,mktcap_b,244.4,296.3178,51.9178,21.24,,watch,same concept; profile market cap
+ANET,gross_margin,63.004,,,,,missing,same concept if both TTM
+ANET,net_margin,38.32,,,,,missing,GAAP/proxy differences possible
+ANET,ps_ratio,23.186,,,,,missing,same concept if same market cap/revenue period
+ANET,ttm_rev_growth,28.6,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ANET,peg,1.765,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ANET,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+APP,mktcap_b,76.47,152.3311,75.8611,99.2,,gap,same concept; profile market cap
+APP,gross_margin,88.464,,,,,missing,same concept if both TTM
+APP,net_margin,64.29,,,,,missing,GAAP/proxy differences possible
+APP,ps_ratio,11.197,,,,,missing,same concept if same market cap/revenue period
+APP,ttm_rev_growth,69.99,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+APP,peg,0.414,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+APP,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+ASML,mktcap_b,503.95,519.8199,15.8699,3.15,,ok,same concept; profile market cap
+ASML,gross_margin,54.337,,,,,missing,same concept if both TTM
+ASML,net_margin,29.71,,,,,missing,GAAP/proxy differences possible
+ASML,ps_ratio,11.138,,,,,missing,same concept if same market cap/revenue period
+ASML,ttm_rev_growth,15.58,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ASML,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ASML,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+AVGO,mktcap_b,1491,1905.8405,414.8405,27.82,,gap,same concept; profile market cap
+AVGO,gross_margin,75.515,,,,,missing,same concept if both TTM
+AVGO,net_margin,38.85,,,,,missing,GAAP/proxy differences possible
+AVGO,ps_ratio,16.733,,,,,missing,same concept if same market cap/revenue period
+AVGO,ttm_rev_growth,66.75,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AVGO,peg,0.307,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+AVGO,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+AXON,mktcap_b,29.92,35.8735,5.9535,19.9,,watch,same concept; profile market cap
+AXON,gross_margin,57.255,,,,,missing,same concept if both TTM
+AXON,net_margin,0.29,,,,,missing,GAAP/proxy differences possible
+AXON,ps_ratio,8.662,,,,,missing,same concept if same market cap/revenue period
+AXON,ttm_rev_growth,33.47,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+AXON,peg,1.581,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+AXON,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+BESI.AS,mktcap_b,12.75,,,,,missing,same concept; profile market cap
+BESI.AS,gross_margin,64.721,,,,,missing,same concept if both TTM
+BESI.AS,net_margin,24,,,,,missing,GAAP/proxy differences possible
+BESI.AS,ps_ratio,13.103,,,,,missing,same concept if same market cap/revenue period
+BESI.AS,ttm_rev_growth,-2.66,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+BESI.AS,peg,0.572,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+BESI.AS,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+CCJ,mktcap_b,43.9,29.4638,-14.4362,-32.88,,gap,same concept; profile market cap
+CCJ,gross_margin,35.113,,,,,missing,same concept if both TTM
+CCJ,net_margin,18.39,,,,,missing,GAAP/proxy differences possible
+CCJ,ps_ratio,17.94,,,,,missing,same concept if same market cap/revenue period
+CCJ,ttm_rev_growth,11.04,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+CCJ,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+CCJ,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+CLS,mktcap_b,30.79,28.8783,-1.9117,-6.21,,ok,same concept; profile market cap
+CLS,gross_margin,11.457,,,,,missing,same concept if both TTM
+CLS,net_margin,6.95,,,,,missing,GAAP/proxy differences possible
+CLS,ps_ratio,1.689,,,,,missing,same concept if same market cap/revenue period
+CLS,ttm_rev_growth,28.46,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+CLS,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+CLS,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+COHR,mktcap_b,55.2,50.6972,-4.5028,-8.16,,ok,same concept; profile market cap
+COHR,gross_margin,37.496,,,,,missing,same concept if both TTM
+COHR,net_margin,7.1,,,,,missing,GAAP/proxy differences possible
+COHR,ps_ratio,7.754,,,,,missing,same concept if same market cap/revenue period
+COHR,ttm_rev_growth,22.51,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+COHR,peg,0.568,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+COHR,fcf_positive,0,,,,,missing,trailing vs latest FY can differ
+CRDO,mktcap_b,28.38,17.803,-10.577,-37.27,,gap,same concept; profile market cap
+CRDO,gross_margin,67.067,,,,,missing,same concept if both TTM
+CRDO,net_margin,35.37,,,,,missing,GAAP/proxy differences possible
+CRDO,ps_ratio,17.837,,,,,missing,same concept if same market cap/revenue period
+CRDO,ttm_rev_growth,205.68,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+CRDO,peg,0.414,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+CRDO,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+FICO,mktcap_b,20.13,13.5805,-6.5495,-32.54,,gap,same concept; profile market cap
+FICO,gross_margin,85.1,,,,,missing,same concept if both TTM
+FICO,net_margin,34.05,,,,,missing,GAAP/proxy differences possible
+FICO,ps_ratio,8.412,,,,,missing,same concept if same market cap/revenue period
+FICO,ttm_rev_growth,27.32,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+FICO,peg,0.673,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+FICO,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+FN,mktcap_b,11.73,12.4465,0.7165,6.11,,ok,same concept; profile market cap
+FN,gross_margin,11.991,,,,,missing,same concept if both TTM
+FN,net_margin,9.94,,,,,missing,GAAP/proxy differences possible
+FN,ps_ratio,2.527,,,,,missing,same concept if same market cap/revenue period
+FN,ttm_rev_growth,35.73,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+FN,peg,0.861,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+FN,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+GEV,mktcap_b,215.27,215.3783,0.1083,0.05,,ok,same concept; profile market cap
+GEV,gross_margin,21.787,,,,,missing,same concept if both TTM
+GEV,net_margin,6.16,,,,,missing,GAAP/proxy differences possible
+GEV,ps_ratio,4.888,,,,,missing,same concept if same market cap/revenue period
+GEV,ttm_rev_growth,8.97,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+GEV,peg,0.914,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+GEV,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+HUBB,mktcap_b,23,23.5021,0.5021,2.18,,ok,same concept; profile market cap
+HUBB,gross_margin,35.015,,,,,missing,same concept if both TTM
+HUBB,net_margin,15.1,,,,,missing,GAAP/proxy differences possible
+HUBB,ps_ratio,3.489,,,,,missing,same concept if same market cap/revenue period
+HUBB,ttm_rev_growth,3.84,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+HUBB,peg,1.904,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+HUBB,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+INOD,mktcap_b,1.12,1.0909,-0.0291,-2.6,,ok,same concept; profile market cap
+INOD,gross_margin,42.097,,,,,missing,same concept if both TTM
+INOD,net_margin,13.864,,,,,missing,GAAP/proxy differences possible
+INOD,ps_ratio,3.207,,,,,missing,same concept if same market cap/revenue period
+INOD,ttm_rev_growth,47.64,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+INOD,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+INOD,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+INTC,mktcap_b,310.32,303.327,-6.993,-2.25,,ok,same concept; profile market cap
+INTC,gross_margin,40.152,39.8968,-0.2552,-0.64,0.2552,ok,same concept if both TTM
+INTC,net_margin,-5.9,-20.0895,-14.1895,240.5,14.1895,gap,GAAP/proxy differences possible
+INTC,ps_ratio,5.094,5.0646,-0.0294,-0.58,,ok,same concept if same market cap/revenue period
+INTC,ttm_rev_growth,-0.47,-0.467,0.003,-0.64,0.003,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+INTC,peg,0.545,0,-0.545,-100,,gap,not exact: forward/source PEG vs FMP provider PEG
+INTC,fcf_positive,0,0,0,,,ok,trailing vs latest FY can differ
+IONQ,mktcap_b,15.7,14.3586,-1.3414,-8.54,,ok,same concept; profile market cap
+IONQ,gross_margin,30.854,,,,,missing,same concept if both TTM
+IONQ,net_margin,174.88,,,,,missing,GAAP/proxy differences possible
+IONQ,ps_ratio,63.703,,,,,missing,same concept if same market cap/revenue period
+IONQ,ttm_rev_growth,201.85,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+IONQ,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+IONQ,fcf_positive,0,,,,,missing,trailing vs latest FY can differ
+LLY,mktcap_b,1206.08,1269.827,63.747,5.29,,ok,same concept; profile market cap
+LLY,gross_margin,83.634,,,,,missing,same concept if both TTM
+LLY,net_margin,34.99,,,,,missing,GAAP/proxy differences possible
+LLY,ps_ratio,13.949,,,,,missing,same concept if same market cap/revenue period
+LLY,ttm_rev_growth,44.7,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+LLY,peg,1.389,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+LLY,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+LRCX,mktcap_b,384.97,223.6641,-161.3059,-41.9,,gap,same concept; profile market cap
+LRCX,gross_margin,50.469,,,,,missing,same concept if both TTM
+LRCX,net_margin,30.94,,,,,missing,GAAP/proxy differences possible
+LRCX,ps_ratio,16.57,,,,,missing,same concept if same market cap/revenue period
+LRCX,ttm_rev_growth,26.02,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+LRCX,peg,1.215,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+LRCX,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+META,mktcap_b,1571.23,1883.6686,312.4386,19.88,,watch,same concept; profile market cap
+META,gross_margin,81.747,81.0341,-0.7129,-0.87,0.7129,ok,same concept if both TTM
+META,net_margin,32.84,31.1452,-1.6948,-5.16,1.6948,ok,GAAP/proxy differences possible
+META,ps_ratio,6.884,7.7964,0.9124,13.25,,watch,same concept if same market cap/revenue period
+META,ttm_rev_growth,22.17,22.167,-0.003,-0.01,0.003,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+META,peg,0.949,0.9377,-0.0113,-1.19,,ok,not exact: forward/source PEG vs FMP provider PEG
+META,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+MSFT,mktcap_b,3875.81,3465.283,-410.527,-10.59,,watch,same concept; profile market cap
+MSFT,gross_margin,67.657,67.6569,-0.0001,0,0.0001,ok,same concept if both TTM
+MSFT,net_margin,39.34,41.1699,1.8299,4.65,1.8299,ok,GAAP/proxy differences possible
+MSFT,ps_ratio,11.187,10.0024,-1.1846,-10.59,,watch,same concept if same market cap/revenue period
+MSFT,ttm_rev_growth,17.79,17.7887,-0.0013,-0.01,0.0013,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+MSFT,peg,1.575,1.3388,-0.2362,-15,,watch,not exact: forward/source PEG vs FMP provider PEG
+MSFT,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+MU,mktcap_b,130,859.5127,729.5127,561.16,,gap,same concept; profile market cap
+MU,gross_margin,40,,,,,missing,same concept if both TTM
+MU,net_margin,24,,,,,missing,GAAP/proxy differences possible
+MU,ps_ratio,3.5,,,,,missing,same concept if same market cap/revenue period
+MU,ttm_rev_growth,47.4,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+MU,peg,0.5,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+MU,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+NBIX,mktcap_b,16.72,16.6424,-0.0776,-0.46,,ok,same concept; profile market cap
+NBIX,gross_margin,64.673,,,,,missing,same concept if both TTM
+NBIX,net_margin,20.911,,,,,missing,GAAP/proxy differences possible
+NBIX,ps_ratio,4.517,,,,,missing,same concept if same market cap/revenue period
+NBIX,ttm_rev_growth,21.45,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+NBIX,peg,0.344,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+NBIX,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+NFLX,mktcap_b,252.66,269.3342,16.6742,6.6,,ok,same concept; profile market cap
+NFLX,gross_margin,50.685,50.6846,-0.0004,0,0.0004,ok,same concept if both TTM
+NFLX,net_margin,28.52,29.6909,1.1709,4.11,1.1709,ok,GAAP/proxy differences possible
+NFLX,ps_ratio,5.08,5.4154,0.3354,6.6,,ok,same concept if same market cap/revenue period
+NFLX,ttm_rev_growth,15.85,15.8511,0.0011,0.01,0.0011,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+NFLX,peg,0.83,0.468,-0.362,-43.61,,gap,not exact: forward/source PEG vs FMP provider PEG
+NFLX,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+NOW,mktcap_b,146.04,83.3032,-62.7368,-42.96,,gap,same concept; profile market cap
+NOW,gross_margin,74.769,,,,,missing,same concept if both TTM
+NOW,net_margin,12.59,,,,,missing,GAAP/proxy differences possible
+NOW,ps_ratio,9.913,,,,,missing,same concept if same market cap/revenue period
+NOW,ttm_rev_growth,20.88,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+NOW,peg,1.275,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+NOW,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+NU,mktcap_b,62.51,64.8847,2.3747,3.8,,ok,same concept; profile market cap
+NU,gross_margin,,,,,,missing,same concept if both TTM
+NU,net_margin,41.92,,,,,missing,GAAP/proxy differences possible
+NU,ps_ratio,6.862,,,,,missing,same concept if same market cap/revenue period
+NU,ttm_rev_growth,26.81,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+NU,peg,0.578,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+NU,fcf_positive,0,,,,,missing,trailing vs latest FY can differ
+NVDA,mktcap_b,3592.11,3403.92,-188.19,-5.24,,ok,same concept; profile market cap
+NVDA,gross_margin,74.921,74.9206,-0.0004,0,0.0004,ok,same concept if both TTM
+NVDA,net_margin,62.97,62.535,-0.435,-0.69,0.435,ok,GAAP/proxy differences possible
+NVDA,ps_ratio,10.044,9.4081,-0.6359,-6.33,,ok,same concept if same market cap/revenue period
+NVDA,ttm_rev_growth,65.47,65.4735,0.0035,0.01,0.0035,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+NVDA,peg,0.219,0.1439,-0.0751,-34.29,,gap,not exact: forward/source PEG vs FMP provider PEG
+NVDA,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+ONON,mktcap_b,10.62,9.5841,-1.0359,-9.75,,ok,same concept; profile market cap
+ONON,gross_margin,66.76,,,,,missing,same concept if both TTM
+ONON,net_margin,12.303,,,,,missing,GAAP/proxy differences possible
+ONON,ps_ratio,2.64,,,,,missing,same concept if same market cap/revenue period
+ONON,ttm_rev_growth,30.01,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ONON,peg,0.65,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ONON,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+ORCL,mktcap_b,396.13,376.8592,-19.2708,-4.86,,ok,same concept; profile market cap
+ORCL,gross_margin,63.957,,,,,missing,same concept if both TTM
+ORCL,net_margin,25.37,,,,,missing,GAAP/proxy differences possible
+ORCL,ps_ratio,5.519,,,,,missing,same concept if same market cap/revenue period
+ORCL,ttm_rev_growth,17.35,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+ORCL,peg,0.509,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+ORCL,fcf_positive,0,,,,,missing,trailing vs latest FY can differ
+PEGA,mktcap_b,4.42,4.6251,0.2051,4.64,,ok,same concept; profile market cap
+PEGA,gross_margin,75.858,,,,,missing,same concept if both TTM
+PEGA,net_margin,20.044,,,,,missing,GAAP/proxy differences possible
+PEGA,ps_ratio,2.528,,,,,missing,same concept if same market cap/revenue period
+PEGA,ttm_rev_growth,16.61,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+PEGA,peg,1.154,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+PEGA,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+PLTR,mktcap_b,442.43,480.1638,37.7338,8.53,,ok,same concept; profile market cap
+PLTR,gross_margin,84.796,84.7437,-0.0523,-0.06,0.0523,ok,same concept if both TTM
+PLTR,net_margin,43.67,50.3427,6.6727,15.28,6.6727,watch,GAAP/proxy differences possible
+PLTR,ps_ratio,71.87,65.8818,-5.9882,-8.33,,ok,same concept if same market cap/revenue period
+PLTR,ttm_rev_growth,56.18,56.1834,0.0034,0.01,0.0034,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+PLTR,peg,1.813,0.9874,-0.8256,-45.54,,gap,not exact: forward/source PEG vs FMP provider PEG
+PLTR,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+PODD,mktcap_b,9.56,9.9825,0.4225,4.42,,ok,same concept; profile market cap
+PODD,gross_margin,71.877,,,,,missing,same concept if both TTM
+PODD,net_margin,10.438,,,,,missing,GAAP/proxy differences possible
+PODD,ps_ratio,2.997,,,,,missing,same concept if same market cap/revenue period
+PODD,ttm_rev_growth,30.73,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+PODD,peg,1.02,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+PODD,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+RDDT,mktcap_b,20.82,22.2579,1.4379,6.91,,ok,same concept; profile market cap
+RDDT,gross_margin,91.548,,,,,missing,same concept if both TTM
+RDDT,net_margin,28.6,,,,,missing,GAAP/proxy differences possible
+RDDT,ps_ratio,6.741,,,,,missing,same concept if same market cap/revenue period
+RDDT,ttm_rev_growth,69.4,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+RDDT,peg,0.55,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+RDDT,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+RHM.DE,mktcap_b,39.68,,,,,missing,same concept; profile market cap
+RHM.DE,gross_margin,51.983,,,,,missing,same concept if both TTM
+RHM.DE,net_margin,7.178,,,,,missing,GAAP/proxy differences possible
+RHM.DE,ps_ratio,3.03,,,,,missing,same concept if same market cap/revenue period
+RHM.DE,ttm_rev_growth,28.78,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+RHM.DE,peg,0.496,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+RHM.DE,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+SNPS,mktcap_b,89.61,81.0117,-8.5983,-9.6,,ok,same concept; profile market cap
+SNPS,gross_margin,82.921,,,,,missing,same concept if both TTM
+SNPS,net_margin,8.91,,,,,missing,GAAP/proxy differences possible
+SNPS,ps_ratio,9.516,,,,,missing,same concept if same market cap/revenue period
+SNPS,ttm_rev_growth,38.56,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+SNPS,peg,1.06,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+SNPS,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+TLN,mktcap_b,14.73,19.1128,4.3828,29.75,,gap,same concept; profile market cap
+TLN,gross_margin,42.669,,,,,missing,same concept if both TTM
+TLN,net_margin,-0.65,,,,,missing,GAAP/proxy differences possible
+TLN,ps_ratio,3.288,,,,,missing,same concept if same market cap/revenue period
+TLN,ttm_rev_growth,26.68,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+TLN,peg,0.333,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+TLN,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+TMDX,mktcap_b,3.06,3.4317,0.3717,12.15,,watch,same concept; profile market cap
+TMDX,gross_margin,58.604,,,,,missing,same concept if both TTM
+TMDX,net_margin,14.85,,,,,missing,GAAP/proxy differences possible
+TMDX,ps_ratio,4.212,,,,,missing,same concept if same market cap/revenue period
+TMDX,ttm_rev_growth,37.13,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+TMDX,peg,0.874,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+TMDX,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+TSM,mktcap_b,1791.15,1805.4656,14.3156,0.8,,ok,same concept; profile market cap
+TSM,gross_margin,65.846,65.8462,0.0002,0,0.0002,ok,same concept if both TTM
+TSM,net_margin,46.5,51.5257,5.0257,10.81,5.0257,watch,GAAP/proxy differences possible
+TSM,ps_ratio,11.544,11.118,-0.426,-3.69,,ok,same concept if same market cap/revenue period
+TSM,ttm_rev_growth,31.61,31.605,-0.005,-0.02,0.005,ok,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+TSM,peg,,0.2944,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+TSM,fcf_positive,1,1,0,,,ok,trailing vs latest FY can differ
+TXN,mktcap_b,274.9,268.3651,-6.5349,-2.38,,ok,same concept; profile market cap
+TXN,gross_margin,60.243,,,,,missing,same concept if both TTM
+TXN,net_margin,29.11,,,,,missing,GAAP/proxy differences possible
+TXN,ps_ratio,13.238,,,,,missing,same concept if same market cap/revenue period
+TXN,ttm_rev_growth,13.05,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+TXN,peg,0.942,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+TXN,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+VRT,mktcap_b,89.53,71.4479,-18.0821,-20.2,,watch,same concept; profile market cap
+VRT,gross_margin,38.115,,,,,missing,same concept if both TTM
+VRT,net_margin,14.37,,,,,missing,GAAP/proxy differences possible
+VRT,ps_ratio,6.825,,,,,missing,same concept if same market cap/revenue period
+VRT,ttm_rev_growth,27.69,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+VRT,peg,0.6,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+VRT,fcf_positive,1,,,,,missing,trailing vs latest FY can differ
+WPM,mktcap_b,61.91,62.183,0.273,0.44,,ok,same concept; profile market cap
+WPM,gross_margin,86.606,,,,,missing,same concept if both TTM
+WPM,net_margin,65.55,,,,,missing,GAAP/proxy differences possible
+WPM,ps_ratio,17.857,,,,,missing,same concept if same market cap/revenue period
+WPM,ttm_rev_growth,80.18,,,,,missing,not exact: StockAnalysis TTM YoY vs FMP latest FY YoY
+WPM,peg,,,,,,missing,not exact: forward/source PEG vs FMP provider PEG
+WPM,fcf_positive,1,,,,,missing,trailing vs latest FY can differ

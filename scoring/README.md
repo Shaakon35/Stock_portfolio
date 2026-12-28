@@ -248,3 +248,29 @@ and `[GAP]` means genuinely thin data, not the unavoidable absence of fields no
 source provides.
 `--live` only fills margins and **overwrites** the other fields blank, so do not
 run it against a hand-curated CSV; the committed CSV is the reproducible cache.
+
+# FMP Provider Audit
+
+FMP is kept as a separate provider audit until its field quality is proven
+against the committed StockAnalysis snapshot. Keep it on the side: the free FMP
+plan is not complete enough for the full portfolio. In the 2026-12-28 audit pull
+it returned profile / market-cap data for 46 of 48 held names, but full
+fundamentals for only 9 of 48, so it should not replace the main StockAnalysis
+snapshot or feed the conviction engine directly.
+
+```bash
+export FMP_API_KEY=...
+python3 scoring/fetch_fmp_holdings.py
+python3 scoring/compare_fmp_fundamentals.py
+```
+
+This writes:
+
+- `scoring/fmp_holdings_<YYYY-MM-DD>.csv` — FMP-only data for current held names.
+- `scoring/fmp_vs_stockanalysis_<YYYY-MM-DD>.csv` — field-by-field gaps versus
+  the newest `scoring/fundamentals_*.csv`.
+
+Only overlapping fields are judged: market cap, gross margin, net margin,
+P/S, FCF-positive, latest revenue growth, and PEG. The last two are flagged as
+not exact equivalents because the repo snapshot uses TTM / forward-source
+fields while the FMP audit sheet uses latest-FY / provider-ratio fields.
